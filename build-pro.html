@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Step-by-step AK SimLink Pro assembly, wiring, flashing and simulator setup, with PCB drawings and firmware links.">
   <title>Pro build guide | AK SimLink</title>
-  <link rel="stylesheet" href="build.css?v=parts-1">
+  <link rel="stylesheet" href="build.css?v=parts-prices-1">
   <script type="module" src="pro-demo.js"></script>
 </head>
 <body>
@@ -16,7 +16,7 @@
       <a href="build-lite.html">Lite guide</a>
       <a href="build-pro.html" aria-current="page">Pro guide</a>
       <a href="build-guide.html#pcb-order">PCB ordering</a>
-      <a href="#parts">Parts pictures</a>
+      <a href="#parts">Parts &amp; prices</a>
       <a href="pro-controls.html">Screens and buttons</a>
       <a href="#pro-demo">Try Pro</a>
       <a href="#firmware">Firmware</a>
@@ -38,7 +38,7 @@
         <li><strong>Gather the tools.</strong> You’ll need a computer with desktop Chrome or Edge, a known USB data cable, a soldering iron, flux, tweezers, magnification and a multimeter.</li>
       </ul>
       <ul class="actions" aria-label="Jump to a build stage">
-        <li><a class="button" href="#parts">Parts pictures</a></li>
+        <li><a class="button" href="#parts">Parts &amp; prices</a></li>
         <li><a class="button" href="#receiver-power">PCB2 power checkpoint</a></li>
         <li><a class="button" href="#first-flash">First flash</a></li>
         <li><a class="button" href="#radio-test">Bind and test</a></li>
@@ -73,8 +73,10 @@
             </ul>
           </div>
           <section class="parts" id="parts" aria-labelledby="parts-heading">
-            <h4 id="parts-heading">Pro parts in pictures</h4>
+            <h4 id="parts-heading">Pro parts, pictures and prices</h4>
             <p>Tap any PCB drawing to enlarge it. The shared small-part drawings use Lite labels. Use the Pro labels on the cards to find each location on PCB2.</p>
+            <p class="price-intro">Price snapshot checked <time datetime="2026-12-09">9 December 2026</time>. Use each seller link to see the latest price, stock and delivery. Qty is the number used on one board. Sellers may require a larger pack. Prices use the seller’s currency and exclude shipping and taxes.</p>
+            <ul class="actions"><li><a class="button" href="hardware/Pro-Parts-Pricing.csv" download>Download the priced parts list · CSV</a></li></ul>
             <ul class="part-grid" role="list">
               <li class="part-card">
                 <figure>
@@ -85,6 +87,9 @@
                     <span class="part-refs">U1 · Qty 1</span>
                     <strong>ESP32-S3 N16R8 development board</strong>
                     <span>Match 44 pins and the USB orientation.</span>
+                    <strong class="part-price">RM25.00 each</strong>
+                    <span>Fit check. Select N16R8 and check all 44 pins and the USB orientation.</span>
+                    <a href="https://shopee.com.my/ESP32-S3-Development-Board-Type-C-WiFi-Bluetooth-Internet-of-Things-Dual-Type-C-Core-Board-ESP32-S3-DevKit-N16R8-i.1280199313.57271436109">Current price at Shopee Malaysia</a>
                   </figcaption>
                 </figure>
               </li>
@@ -97,6 +102,9 @@
                     <span class="part-refs">U3 · Qty 1</span>
                     <strong>1.54-inch ST7789 SPI display</strong>
                     <span>Match the 240 × 240 panel, header order and mounting holes.</span>
+                    <strong class="part-price">RM11.00–11.33 each</strong>
+                    <span>Price range across variants. Verify the 8-pin order and mounting holes.</span>
+                    <a href="https://shopee.com.my/1.54-Inch-1.54-Full-Color-TFT-Display-Module-HD-IPS-LCD-LED-Screen-240x240-SPI-Interface-ST7789-For-Arduino-i.299149454.29178852761">Current price at Shopee Malaysia</a>
                   </figcaption>
                 </figure>
               </li>
@@ -109,7 +117,9 @@
                     <span class="part-refs">BetafpvLite · Qty 1</span>
                     <strong>BETAFPV ELRS Lite 2.4 GHz receiver</strong>
                     <span>Compare the antenna and the order of the serial and power pads.</span>
-                  <a href="https://betafpv.com/products/elrs-lite-receiver">Manufacturer reference photos</a>
+                    <strong class="part-price">US$8.99 each</strong>
+                    <span>Flat antenna V1.2 listing. Check antenna clearance and pad order for your PCB.</span>
+                    <a href="https://betafpv.com/products/elrs-lite-receiver">Current price at BETAFPV</a>
                   </figcaption>
                 </figure>
               </li>
@@ -123,6 +133,9 @@
                     <strong>TBS Crossfire Nano RX</strong>
                     <span>Match the pad layout and locate the bind pad.</span>
                   <a href="https://www.team-blacksheep.com/products/prod:crossfire_nano_rx">Manufacturer reference photos</a>
+                    <strong class="part-price">US$19.99 each</strong>
+                    <span>Sale price for the standard TBS Crossfire Nano RX.</span>
+                    <a href="https://betafpv.com/products/tbs-crossfire-nano-receiver">Current price at BETAFPV</a>
                   </figcaption>
                 </figure>
               </li>
@@ -135,6 +148,9 @@
                     <span class="part-refs">FrskyRX · Qty 1</span>
                     <strong>FrSky SBUS receiver</strong>
                     <span>The project gives a PCB footprint. Match the SBUS and bind pads on your receiver.</span>
+                    <strong class="part-price">US$24.98 each</strong>
+                    <span>R-XSR price example. PCB2’s exact FrSky SKU is unspecified. Verify the pad layout, bind connection and radio firmware before buying.</span>
+                    <a href="https://www.getfpv.com/drone-racing/student-stem/frsky-r-xsr-2-4ghz-16ch-accst-micro-receiver-w-s-bus-cppm.html">Current price at GetFPV</a>
                   </figcaption>
                 </figure>
               </li>
@@ -147,7 +163,9 @@
                     <span class="part-refs">SW1 · SW2 · SW3 · Qty 3</span>
                     <strong>Tactile push button</strong>
                     <span>TS-1187A-B-A-B · Match the four pads. · C318884</span>
-                  <a href="https://www.lcsc.com/product-detail/C318884.html">Supplier reference</a>
+                    <strong class="part-price">US$0.0200 each</strong>
+                    <span>20-piece tier · US$0.40 for 20.</span>
+                    <a href="https://www.lcsc.com/product-detail/C318884.html">Current price at LCSC</a>
                   </figcaption>
                 </figure>
               </li>
@@ -161,6 +179,9 @@
                     <strong>AO3400A MOSFET</strong>
                     <span>SOT-23 · Match the single pad and the pair of pads. · C20917</span>
                   <a href="https://www.lcsc.com/product-detail/C20917.html">Supplier reference</a>
+                    <strong class="part-price">RM2.10 each</strong>
+                    <span>One-piece cut-tape price for the Alpha &amp; Omega part.</span>
+                    <a href="https://www.digikey.my/en/products/detail/alpha-omega-semiconductor-inc/AO3400A/1855772">Current price at DigiKey Malaysia</a>
                   </figcaption>
                 </figure>
               </li>
@@ -173,7 +194,9 @@
                     <span class="part-refs">R1 · R3 · R5 · R7 · R9 · Qty 5</span>
                     <strong>100 Ω resistor</strong>
                     <span>RM12FTN1000 · 1206 package. · C153182</span>
-                  <a href="https://www.oneyac.net/product/313408.html">Supplier reference</a>
+                    <strong class="part-price">US$0.0179 each</strong>
+                    <span>One-piece price for the exact TA-I part. Check the vendor’s lead time.</span>
+                    <a href="https://www.oneyac.net/product/313408.html">Current price at Oneyac</a>
                   </figcaption>
                 </figure>
               </li>
@@ -187,6 +210,9 @@
                     <strong>10 kΩ resistor</strong>
                     <span>0805W8F1002T5E · 0805 package. · C17414</span>
                   <a href="https://www.lcsc.com/product-detail/C17414.html">Supplier reference</a>
+                    <strong class="part-price">₹0.45 each</strong>
+                    <span>100-piece tier · ₹45.00 before tax. LCSC also lists the same part.</span>
+                    <a href="https://microplacer.com/components/part/C17414">Current price at Microplacer India</a>
                   </figcaption>
                 </figure>
               </li>
@@ -199,7 +225,9 @@
                     <span class="part-refs">C1 · C3 · C5 · Qty 3</span>
                     <strong>10 µF ceramic capacitor</strong>
                     <span>CL10A106KP8NNNC · 0603 package. · C19702</span>
-                  <a href="https://www.lcsc.com/product-detail/C19702.html">Supplier reference</a>
+                    <strong class="part-price">US$0.0065 each</strong>
+                    <span>50-piece tier · approximately US$0.33 for 50.</span>
+                    <a href="https://www.lcsc.com/product-detail/C19702.html">Current price at LCSC</a>
                   </figcaption>
                 </figure>
               </li>
@@ -213,9 +241,17 @@
                     <strong>100 nF ceramic capacitor</strong>
                     <span>CL31B104KBCNNNC · Compare the specified part with the archived pad spacing before ordering. · C24497</span>
                   <a href="https://www.lcsc.com/product-detail/C24497.html">Supplier reference</a>
+                    <strong class="part-price">RM0.383 each</strong>
+                    <span>10-piece cut-tape tier · RM3.83 for 10.</span>
+                    <a href="https://my.element14.com/samsung-electro-mechanics/cl31b104kbcnnnc/cap-0-1uf-50v-mlcc-1206/dp/3013521">Current price at element14 Malaysia</a>
                   </figcaption>
                 </figure>
               </li>
+            </ul>
+            <h4 class="price-extras-title">PCB and cable</h4>
+            <ul class="checkpoints">
+              <li><strong>Bare PCB2 · fabrication quote</strong> Check receiver power and footprint fit before ordering PCB2. Published starting price for eligible standard orders. Use your Gerber ZIP for a board-specific quote. <a href="https://jlcpcb.com/help/article/how-do-i-place-an-order">JLCPCB lists US$2.00 for five eligible standard boards</a>. <a href="https://jlcpcb.com/quote">Get the current quote</a>.</li>
+              <li><strong>USB data cable · RM8.00 example</strong> USB-C to USB-A example. Match the connectors on your board and computer. <a href="https://my.cytron.io/p-usb-c-to-type-a-cable-1-meter">Current price at Cytron Malaysia</a>.</li>
             </ul>
           </section>
         </li>

@@ -171,3 +171,7 @@ nav a[aria-current="page"] { color: var(--ink); text-decoration-thickness: .15em
 }
 .part-refs { color: var(--accent); font-size: .8rem; font-weight: 650; }
 .part-card strong { color: var(--ink); }
+
+.steps p.price-intro { margin-top: .7rem; }
+.part-card strong.part-price { margin-top: .35rem; color: var(--accent); }
+.price-extras-title { margin: 1.25rem 0 .45rem; }
