@@ -128,3 +128,46 @@ nav a[aria-current="page"] { color: var(--ink); text-decoration-thickness: .15em
 .package li { margin: 0; }
 .order-types small { display: block; margin-top: .45rem; }
 .order-types .file-chip { margin: .35rem .22rem 0 0; }
+
+.parts {
+  margin-top: 1.4rem;
+  scroll-margin-top: 1rem;
+}
+.parts h4 { margin: 0 0 .35rem; font-size: 1rem; }
+.part-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .75rem;
+  list-style: none;
+  margin: .8rem 0 0;
+  padding: 0;
+}
+.part-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--bg);
+}
+.part-card figure { margin: 0; }
+.part-image {
+  display: block;
+  padding: .4rem;
+  background: #050505;
+  border-radius: .65rem .65rem 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.part-image img {
+  display: block;
+  width: 100%;
+  height: 9rem;
+  object-fit: contain;
+}
+.part-card figcaption {
+  display: grid;
+  gap: .25rem;
+  padding: .65rem .75rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.part-refs { color: var(--accent); font-size: .8rem; font-weight: 650; }
+.part-card strong { color: var(--ink); }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Step-by-step AK SimLink Lite assembly, wiring, flashing and simulator setup, with PCB drawings and firmware links.">
   <title>Lite build guide | AK SimLink</title>
-  <link rel="stylesheet" href="build.css?v=2351791">
+  <link rel="stylesheet" href="build.css?v=parts-1">
 </head>
 <body>
   <header>
@@ -15,6 +15,7 @@
       <a href="build-lite.html" aria-current="page">Lite guide</a>
       <a href="build-pro.html">Pro guide</a>
       <a href="build-guide.html#pcb-order">PCB ordering</a>
+      <a href="#parts">Parts pictures</a>
       <a href="#firmware">Firmware</a>
     </nav>
   </header>
@@ -48,6 +49,115 @@
               <li><strong>Bottom · U3, C1, C2</strong>Receiver connection and its decoupling capacitors.</li>
             </ul>
           </div>
+          <section class="parts" id="parts" aria-labelledby="parts-heading">
+            <h4 id="parts-heading">Lite parts in pictures</h4>
+            <p>Tap any PCB drawing to enlarge it. Use the part number to tell similar-looking resistors and capacitors apart.</p>
+            <ul class="part-grid" role="list">
+              <li class="part-card">
+                <figure>
+                  <a class="part-image" href="hardware/parts/lite-esp32-footprint.png" aria-label="Enlarge PCB drawing for ESP32-S3 Super Mini">
+                    <img src="hardware/parts/lite-esp32-footprint.png" alt="PCB footprint for ESP32-S3 Super Mini" width="800" height="790" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span class="part-refs">U2 · Qty 1</span>
+                    <strong>ESP32-S3 Super Mini</strong>
+                    <span>Match 18 pins and the USB orientation.</span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="part-card">
+                <figure>
+                  <a class="part-image" href="hardware/parts/elrs-lite-footprint.png" aria-label="Enlarge PCB drawing for BETAFPV ELRS Lite 2.4 GHz receiver">
+                    <img src="hardware/parts/elrs-lite-footprint.png" alt="PCB footprint for BETAFPV ELRS Lite 2.4 GHz receiver" width="315" height="321" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span class="part-refs">U3 · Qty 1</span>
+                    <strong>BETAFPV ELRS Lite 2.4 GHz receiver</strong>
+                    <span>Compare the antenna and the order of the serial and power pads.</span>
+                  <a href="https://betafpv.com/products/elrs-lite-receiver">Manufacturer reference photos</a>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="part-card">
+                <figure>
+                  <a class="part-image" href="hardware/parts/tactile-switch-footprint.png" aria-label="Enlarge PCB drawing for Tactile push button">
+                    <img src="hardware/parts/tactile-switch-footprint.png" alt="PCB footprint for Tactile push button" width="260" height="226" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span class="part-refs">SW1 · Qty 1</span>
+                    <strong>Tactile push button</strong>
+                    <span>TS-1187A-B-A-B · Match the four pads. · C318884</span>
+                  <a href="https://www.lcsc.com/product-detail/C318884.html">Supplier reference</a>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="part-card">
+                <figure>
+                  <a class="part-image" href="hardware/parts/ao3400a-footprint.png" aria-label="Enlarge PCB drawing for AO3400A MOSFET">
+                    <img src="hardware/parts/ao3400a-footprint.png" alt="PCB footprint for AO3400A MOSFET" width="168" height="156" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span class="part-refs">Q1 · Qty 1</span>
+                    <strong>AO3400A MOSFET</strong>
+                    <span>SOT-23 · Match the single pad and the pair of pads. · C20917</span>
+                  <a href="https://www.lcsc.com/product-detail/C20917.html">Supplier reference</a>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="part-card">
+                <figure>
+                  <a class="part-image" href="hardware/parts/resistor-100r-footprint.png" aria-label="Enlarge PCB drawing for 100 Ω resistor">
+                    <img src="hardware/parts/resistor-100r-footprint.png" alt="PCB footprint for 100 Ω resistor" width="150" height="120" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span class="part-refs">R1 · Qty 1</span>
+                    <strong>100 Ω resistor</strong>
+                    <span>RM12FTN1000 · 1206 package. · C153182</span>
+                  <a href="https://www.oneyac.net/product/313408.html">Supplier reference</a>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="part-card">
+                <figure>
+                  <a class="part-image" href="hardware/parts/resistor-10k-footprint.png" aria-label="Enlarge PCB drawing for 10 kΩ resistor">
+                    <img src="hardware/parts/resistor-10k-footprint.png" alt="PCB footprint for 10 kΩ resistor" width="150" height="108" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span class="part-refs">R2 · Qty 1</span>
+                    <strong>10 kΩ resistor</strong>
+                    <span>0805W8F1002T5E · 0805 package. · C17414</span>
+                  <a href="https://www.lcsc.com/product-detail/C17414.html">Supplier reference</a>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="part-card">
+                <figure>
+                  <a class="part-image" href="hardware/parts/capacitor-10uf-footprint.png" aria-label="Enlarge PCB drawing for 10 µF ceramic capacitor">
+                    <img src="hardware/parts/capacitor-10uf-footprint.png" alt="PCB footprint for 10 µF ceramic capacitor" width="105" height="155" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span class="part-refs">C1 · Qty 1</span>
+                    <strong>10 µF ceramic capacitor</strong>
+                    <span>CL10A106KP8NNNC · 0603 package. · C19702</span>
+                  <a href="https://www.lcsc.com/product-detail/C19702.html">Supplier reference</a>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="part-card">
+                <figure>
+                  <a class="part-image" href="hardware/parts/capacitor-100nf-footprint.png" aria-label="Enlarge PCB drawing for 100 nF ceramic capacitor">
+                    <img src="hardware/parts/capacitor-100nf-footprint.png" alt="PCB footprint for 100 nF ceramic capacitor" width="130" height="155" loading="lazy">
+                  </a>
+                  <figcaption>
+                    <span class="part-refs">C2 · Qty 1</span>
+                    <strong>100 nF ceramic capacitor</strong>
+                    <span>CL31B104KBCNNNC · Compare the specified part with the archived pad spacing before ordering. · C24497</span>
+                  <a href="https://www.lcsc.com/product-detail/C24497.html">Supplier reference</a>
+                  </figcaption>
+                </figure>
+              </li>
+            </ul>
+          </section>
         </li>
         <li>
           <h3>Check PCB1 and assemble</h3>
