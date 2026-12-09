@@ -118,8 +118,7 @@
       }
 
       /* //des GLOBAL BUTTON STYLE
-   This controls all normal website buttons such as Buy Now, Download Firmware,
-   Open Updater, Buy Lite, and Buy Pro. */
+   This controls all normal website buttons such as Start the Lite Build, Download Firmware, and Open Updater. */
       .btn {
         padding: 14px 22px;
         border-radius: 8px;
@@ -141,7 +140,7 @@
       }
 
       /* //des RED PRIMARY BUTTON
-   This is used for main actions like Buy Now and Buy Pro. */
+   This is used for the primary build links. */
       .btn.red {
         background: var(--red);
         color: white;
@@ -252,31 +251,6 @@
         padding: 26px;
       }
 
-      /* //des PROFESSIONAL BUY SECTION */
-      .buy-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 22px;
-      }
-
-      .buy-card {
-        background: linear-gradient(
-          145deg,
-          rgba(20, 26, 34, 0.96),
-          rgba(9, 12, 16, 0.96)
-        );
-        border: 1px solid var(--border);
-        border-radius: 22px;
-        padding: 30px;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .buy-card.featured {
-        border-color: var(--red);
-        box-shadow: 0 0 40px rgba(229, 9, 20, 0.18);
-      }
-
       .badge {
         display: inline-block;
         padding: 7px 12px;
@@ -288,45 +262,6 @@
         margin-bottom: 14px;
       }
 
-      .price {
-        font-size: 44px;
-        font-weight: 900;
-        margin: 14px 0;
-      }
-
-      .price span {
-        font-size: 16px;
-        color: var(--muted);
-        font-weight: normal;
-      }
-
-      .buy-note {
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.6;
-        margin-top: 14px;
-      }
-
-      .trust-row {
-        margin-top: 26px;
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-
-      .trust-pill {
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        padding: 9px 12px;
-        color: var(--muted);
-        font-size: 13px;
-      }
-
-      @media (max-width: 800px) {
-        .buy-grid {
-          grid-template-columns: 1fr;
-        }
-      }
       .product-card h3 {
         font-size: 38px;
         margin: 0 0 10px;
@@ -1405,7 +1340,7 @@
 
       /* //des FLOATING QUICK ACTION MENU
    This controls the floating action button at the bottom-left of the screen.
-   It gives visitors quick access to Buy, Firmware, and Support without using a sticky nav. */
+   It gives visitors quick access to Build Guides, Firmware, and Support without using a sticky nav. */
       /* //des FLOATING QUICK ACTION MENU
    This positions only the round + button at bottom-left.
    The menu links are positioned above it so they do not create an invisible box
@@ -1682,419 +1617,6 @@
         }
       }
 
-      /* //des APPLE STYLE CHECKOUT CARD
-   Full-width inside buy-grid, but visually centered like a premium checkout card. */
-      .checkout-calculator {
-        grid-column: 1 / -1;
-        width: 100%;
-        max-width: 780px;
-        margin: 60px auto;
-        padding: 38px;
-        background: linear-gradient(
-          145deg,
-          rgba(20, 26, 34, 0.96),
-          rgba(8, 10, 14, 0.96)
-        );
-        border: 1px solid var(--border);
-        border-radius: 28px;
-        box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
-      }
-
-      .checkout-header {
-        text-align: center;
-      }
-
-      .checkout-badge {
-        display: inline-block;
-        padding: 7px 11px;
-        border-radius: 999px;
-        background: rgba(255, 196, 0, 0.1);
-        color: var(--yellow);
-        font-size: 11px;
-        font-weight: bold;
-        letter-spacing: 1px;
-        margin-bottom: 12px;
-      }
-
-      .checkout-header h3 {
-        margin: 0 0 8px;
-        font-size: 34px;
-        color: var(--text);
-      }
-
-      .checkout-header p {
-        margin: 0 auto 26px;
-        color: var(--muted);
-        line-height: 1.6;
-        max-width: 560px;
-      }
-
-      /* //des CHECKOUT STEP INDICATOR */
-      .checkout-steps {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-        margin: 28px 0;
-      }
-
-      .checkout-step {
-        padding: 12px;
-        border-radius: 999px;
-        text-align: center;
-        border: 1px solid var(--border);
-        color: var(--muted);
-        font-size: 13px;
-        font-weight: bold;
-      }
-
-      .checkout-step.active {
-        color: var(--yellow);
-        border-color: var(--yellow);
-        background: rgba(255, 196, 0, 0.08);
-      }
-
-      /* //des CHECKOUT PANEL */
-      .checkout-panel {
-        animation: checkoutFade 0.25s ease;
-      }
-
-      .checkout-panel h4 {
-        margin: 0 0 20px;
-        font-size: 24px;
-        color: var(--yellow);
-        text-align: center;
-      }
-
-      .checkout-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 18px;
-      }
-
-      .checkout-panel label,
-      .checkout-grid label {
-        display: grid;
-        gap: 8px;
-        color: var(--yellow);
-        font-weight: bold;
-        font-size: 14px;
-      }
-
-      .checkout-panel select,
-      .checkout-panel input,
-      .checkout-panel textarea {
-        width: 100%;
-        padding: 14px;
-        border-radius: 12px;
-        border: 1px solid var(--border);
-        background: #0b0f14;
-        color: var(--text);
-        font-size: 15px;
-        font-family: inherit;
-      }
-
-      .checkout-full {
-        grid-column: 1 / -1;
-      }
-
-      .checkout-panel select:focus,
-      .checkout-panel input:focus,
-      .checkout-panel textarea:focus {
-        outline: none;
-        border-color: var(--yellow);
-        box-shadow: 0 0 0 3px rgba(255, 196, 0, 0.12);
-      }
-
-      .checkout-actions {
-        margin-top: 24px;
-        display: flex;
-        justify-content: space-between;
-        gap: 14px;
-        flex-wrap: wrap;
-      }
-
-      .checkout-next-btn {
-        margin-top: 24px;
-        width: 100%;
-        text-align: center;
-      }
-
-      /* //des ORDER SUMMARY */
-      .checkout-summary {
-        margin-top: 22px;
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        overflow: hidden;
-      }
-
-      .checkout-summary div {
-        display: flex;
-        justify-content: space-between;
-        gap: 18px;
-        padding: 16px 18px;
-        border-bottom: 1px solid var(--border);
-        color: var(--muted);
-      }
-
-      .checkout-summary div:last-child {
-        border-bottom: none;
-      }
-
-      .checkout-summary .checkout-total {
-        background: rgba(255, 196, 0, 0.08);
-        color: var(--text);
-        font-size: 18px;
-      }
-
-      .checkout-summary strong {
-        color: var(--yellow);
-      }
-
-      /* //des PAYPAL PAYMENT BOX */
-      .paypal-box {
-        margin: 35px auto 0;
-        padding: 30px;
-        max-width: 500px;
-        border-radius: 20px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        background: rgba(255, 255, 255, 0.03);
-        text-align: center;
-      }
-
-      .paypal-box h3 {
-        margin: 0 0 8px;
-        color: var(--yellow);
-      }
-
-      .paypal-box p {
-        margin: 0 auto 22px;
-        color: var(--muted);
-        max-width: 420px;
-        line-height: 1.6;
-      }
-
-      /* //des CHECKOUT AGREEMENT CHECKBOX */
-      .checkout-agreement {
-        margin-top: 20px;
-        padding: 16px;
-        border-radius: 16px;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid var(--border);
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        color: var(--text);
-        font-size: 14px;
-        line-height: 1.5;
-      }
-
-      .checkout-agreement input {
-        margin-top: 3px;
-        transform: scale(1.2);
-      }
-
-      .checkout-agreement input:focus {
-        outline: none;
-        box-shadow: none;
-      }
-
-      .checkout-agreement:has(input:checked) {
-        border-color: var(--green);
-        background: rgba(0, 230, 118, 0.08);
-      }
-
-      #agreementWarning {
-        color: var(--yellow);
-      }
-
-      #paypal-button-container {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-
-      .checkout-hidden {
-        display: none;
-      }
-
-      .checkout-note {
-        margin: 18px 0 0;
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.6;
-        text-align: center;
-      }
-
-      @keyframes checkoutFade {
-        from {
-          opacity: 0;
-          transform: translateY(12px);
-        }
-
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @media (max-width: 800px) {
-        .checkout-calculator {
-          padding: 26px;
-        }
-
-        .checkout-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .checkout-steps {
-          grid-template-columns: 1fr;
-        }
-
-        .checkout-actions {
-          flex-direction: column;
-        }
-
-        .checkout-actions .btn {
-          width: 100%;
-          text-align: center;
-        }
-      }
-
-      /* //des PREMIUM FOOTER */
-      .premium-footer {
-        max-width: 1180px;
-        margin: 70px auto 0;
-        padding: 44px 22px 28px;
-        border-top: 1px solid var(--border);
-        color: var(--muted);
-      }
-
-      .footer-grid {
-        display: grid;
-        grid-template-columns: 1.4fr repeat(4, 1fr);
-        gap: 28px;
-        margin-bottom: 34px;
-      }
-
-      .footer-tagline {
-        max-width: 320px;
-        color: var(--muted);
-        line-height: 1.7;
-        font-size: 14px;
-      }
-
-      .premium-footer h4 {
-        color: var(--yellow);
-        margin: 0 0 14px;
-        font-size: 14px;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-      }
-
-      .premium-footer a {
-        display: block;
-        color: var(--muted);
-        font-size: 14px;
-        margin-bottom: 10px;
-      }
-
-      .premium-footer a:hover {
-        color: var(--yellow);
-      }
-
-      .footer-bottom {
-        border-top: 1px solid var(--border);
-        padding-top: 18px;
-        display: flex;
-        justify-content: space-between;
-        gap: 14px;
-        flex-wrap: wrap;
-        font-size: 13px;
-      }
-
-      @media (max-width: 800px) {
-        .footer-grid {
-          grid-template-columns: 1fr 1fr;
-        }
-
-        .footer-grid > div:first-child {
-          grid-column: 1 / -1;
-        }
-      }
-
-      /* //des CHECKOUT SUCCESS POPUP */
-      .checkout-success-overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        padding: 24px;
-        background: rgba(0, 0, 0, 0.78);
-        backdrop-filter: blur(14px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .checkout-success-overlay.checkout-hidden {
-        display: none;
-      }
-
-      .checkout-success-card {
-        width: 100%;
-        max-width: 560px;
-        padding: 34px;
-        border-radius: 28px;
-        background: linear-gradient(145deg, #151a20, #050608);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
-        text-align: center;
-      }
-
-      .checkout-success-icon {
-        width: 72px;
-        height: 72px;
-        margin: 0 auto 18px;
-        border-radius: 50%;
-        background: var(--green);
-        color: #001b0d;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 42px;
-        font-weight: 900;
-      }
-
-      .checkout-success-card h2 {
-        margin: 0 0 10px;
-        font-size: 32px;
-      }
-
-      .checkout-success-card p {
-        color: var(--muted);
-        line-height: 1.6;
-      }
-
-      .checkout-success-summary {
-        margin: 24px 0;
-        padding: 18px;
-        border-radius: 18px;
-        background: rgba(255, 255, 255, 0.06);
-        text-align: left;
-      }
-
-      .checkout-success-summary p {
-        margin: 8px 0;
-      }
-
-      .checkout-success-summary strong {
-        color: var(--yellow);
-      }
-
-      .checkout-screenshot-note {
-        color: var(--yellow) !important;
-        font-weight: 700;
-      }
     </style>
   </head>
 
@@ -2111,7 +1633,7 @@
         <a href="#why-buy">Features</a>
         <a href="#visuals">Gallery</a>
         <a href="#firmware">Firmware</a>
-        <a href="#buy">Buy</a>
+        <a href="#build">Build Guides</a>
       </div>
     </nav>
 
@@ -2120,13 +1642,14 @@
         <div class="eyebrow">AK SIMLINK</div>
         <h1>TRAIN LIKE<br />YOU FLY</h1>
         <p>
-          A professional FPV simulator adapter that lets you use your real radio
-          for simulator training with low latency and plug-and-play simplicity.
+          Use your real FPV radio wirelessly in a simulator. Start with the
+          ExpressLRS Lite build or explore the multi-protocol Pro. The build
+          guides and firmware downloads are free.
         </p>
 
         <div class="buttons">
-          <a class="btn red" href="#buy">Buy Now</a>
-          <a class="btn yellow" href="#firmware">Download Firmware</a>
+          <a class="btn red" href="#build-lite">Start the Lite Build</a>
+          <a class="btn yellow" href="#firmware">Free Firmware</a>
         </div>
 
         <div class="protocols">
@@ -2165,13 +1688,7 @@
           </ul>
           <div class="buttons">
             <a class="btn yellow" href="lite.html">Lite Firmware</a>
-            <a
-              class="btn red"
-              href="#checkout"
-              onclick="selectCheckoutProduct('lite')"
-            >
-              Buy Lite
-            </a>
+            <a class="btn red" href="#build-lite">Lite Build Steps</a>
           </div>
         </div>
 
@@ -2194,13 +1711,7 @@
           </ul>
           <div class="buttons">
             <a class="btn yellow" href="pro.html">Pro Firmware</a>
-            <a
-              class="btn red"
-              href="#checkout"
-              onclick="selectCheckoutProduct('pro')"
-            >
-              Buy Pro
-            </a>
+            <a class="btn red" href="#build-pro">Pro Build Steps</a>
           </div>
         </div>
       </div>
@@ -2778,7 +2289,7 @@
             class="hotspot oled"
             onclick="
               showHotspot(
-                'OLED Display',
+                'ST7789 Display',
                 'AK SimLink Pro shows protocol, link status, receiver data, menu settings, and device information.',
               )
             "
@@ -2795,7 +2306,7 @@
           ></div>
 
           <div class="hotspot-box" id="hotspotBox">
-            <h3 id="hotspotTitle">OLED Display</h3>
+            <h3 id="hotspotTitle">ST7789 Display</h3>
             <p id="hotspotText">Click a hotspot to learn more.</p>
           </div>
         </div>
@@ -2858,7 +2369,7 @@
           <div class="visual-card">
             <img
               src="08_oled_menu_screen.png"
-              alt="AK SimLink OLED menu screen"
+              alt="AK SimLink ST7789 menu screen"
             />
             <div>
               <h3>AK SimLink Lite</h3>
@@ -2875,7 +2386,7 @@
             <div>
               <h3>AK SimLink Pro</h3>
               <p>
-                Multi-protocol version with OLED display, menu UI, and advanced
+                Multi-protocol version with ST7789 display, menu UI, and advanced
                 control.
               </p>
             </div>
@@ -2982,7 +2493,7 @@
           />
 
           <div>
-            <h4>OLED Interface</h4>
+            <h4>ST7789 Display Interface</h4>
 
             <p>Built-in menu system.</p>
           </div>
@@ -3043,7 +2554,7 @@
           <td class="yes">✓</td>
         </tr>
         <tr>
-          <td>OLED Display</td>
+          <td>ST7789 Display</td>
           <td class="no">—</td>
           <td class="yes">✓</td>
         </tr>
@@ -3086,7 +2597,7 @@
         <div class="roadmap-card">
           <h3>Pro</h3>
           <p>
-            Multi-protocol version with ELRS, Crossfire, FrSky, OLED screen, and
+            Multi-protocol version with ELRS, Crossfire, FrSky, ST7789 display, and
             onboard menu system.
           </p>
         </div>
@@ -3112,7 +2623,7 @@
     <section id="firmware">
       <h2 class="section-title">Firmware Updater</h2>
       <p class="section-subtitle">
-        Keep your AK SimLink updated with the latest features and improvements.
+        Choose the updater for your hardware. Both firmware downloads are free.
       </p>
 
       <div class="firmware">
@@ -3146,7 +2657,7 @@
           <div class="support-icon">📘</div>
           <h3>Quick Start Guide</h3>
           <p>Basic setup steps for first-time users.</p>
-          <a class="btn yellow" href="#">Coming Soon</a>
+          <a class="btn yellow" href="#build">Read the Build Steps</a>
         </div>
 
         <div class="support-card">
@@ -3160,14 +2671,14 @@
           <div class="support-icon">🛠️</div>
           <h3>Troubleshooting</h3>
           <p>Fix common setup, USB, controller, and update issues.</p>
-          <a class="btn yellow" href="#">Coming Soon</a>
+          <a class="btn yellow" href="#troubleshooting">Troubleshoot</a>
         </div>
 
         <div class="support-card">
           <div class="support-icon">📝</div>
           <h3>Release Notes</h3>
           <p>View firmware changes, improvements, and version history.</p>
-          <a class="btn yellow" href="#">Coming Soon</a>
+          <a class="btn yellow" href="#firmware">See Updater Release Notes</a>
         </div>
       </div>
     </section>
@@ -3236,306 +2747,59 @@
       </div>
     </section>
 
-    <!-- //des PROFESSIONAL BUY SECTION -->
-    <section id="buy">
-      <h2 class="section-title">Ready to Train Like You Fly?</h2>
+    <section id="build">
+      <h2 class="section-title">Build Your AK SimLink</h2>
       <p class="section-subtitle">
-        Choose your AK SimLink model. Secure checkout is handled by PayPal.
+        Start with Lite for ExpressLRS. The guides and firmware are free.
+        You supply the hardware and any parts you need.
       </p>
 
-      <div class="buy-grid">
-        <!-- //des AK SIMLINK LITE BUY CARD -->
-        <div class="buy-card">
-          <div class="badge">Best for ELRS pilots</div>
+      <div class="firmware">
+        <article class="firmware-card" id="build-lite">
+          <h3>Lite · ExpressLRS</h3>
+          <ol>
+            <li>Identify the Lite board revision and receiver. Match the receiver band to your ExpressLRS radio.</li>
+            <li>Match the board and receiver to a verified schematic before wiring power, ground, or data. Verify the receiver supply voltage and pin labels for that revision.</li>
+            <li>With compatible Lite hardware, use the Lite updater and follow its BOOT-button guide. Use a USB data cable and the board's native USB connection.</li>
+            <li>Bind your radio and check the stick axes and switches in Windows Game Controllers (<code>joy.cpl</code>) or in your simulator's controller settings.</li>
+            <li>Calibrate the controls in your FPV simulator, then fly a short test lap.</li>
+          </ol>
+          <a class="btn yellow" href="lite.html">Open Lite Updater</a>
+        </article>
 
-          <h3 class="lite" style="font-size: 36px; margin: 0">
-            AK SimLink Lite
-          </h3>
-
-          <div class="price">
-            RM 299.90
-            <div style="font-size: 20px; color: var(--yellow); margin-top: 8px">
-              ≈ USD $70
-            </div>
-            <span>/ unit</span>
-          </div>
-
-          <p style="color: var(--muted); font-size: 13px; margin-top: 10px">
-            *Approximate USD price. Final payment is calculated by PayPal.
-          </p>
-
-          <ul>
-            <li>ELRS simulator adapter</li>
-            <li>USB HID gamepad output</li>
-            <li>Compact and simple setup</li>
-            <li>Browser firmware updater</li>
-          </ul>
-
-          <div class="buttons">
-            <!-- //des BUY LITE BUTTON
-     This no longer goes directly to the old PayPal link.
-     It selects Lite in the checkout calculator and scrolls customer there. -->
-            <a
-              class="btn red"
-              href="#checkout"
-              onclick="selectCheckoutProduct('lite')"
-            >
-              Buy Lite
-            </a>
-            <a class="btn yellow" href="lite.html">Lite Firmware</a>
-          </div>
-
-          <p class="buy-note">
-            Recommended for pilots who only need ELRS simulator training with a
-            simple plug-and-play device.
-          </p>
-        </div>
-
-        <!-- //des AK SIMLINK PRO BUY CARD -->
-        <div class="buy-card featured">
-          <div class="badge">Most advanced</div>
-
-          <h3 class="pro" style="font-size: 36px; margin: 0">AK SimLink Pro</h3>
-
-          <div class="price">
-            RM 449.90
-            <div style="font-size: 20px; color: var(--yellow); margin-top: 8px">
-              ≈ USD $110
-            </div>
-            <span>/ unit</span>
-          </div>
-
-          <p style="color: var(--muted); font-size: 13px; margin-top: 10px">
-            *Approximate USD price. Final payment is calculated by PayPal.
-          </p>
-
-          <ul>
-            <li>Fully automatic ELRS, Crossfire and FrSky detection</li>
-            <li>Automatically connects to the active radio</li>
-            <li>Universal Arm, Reset and switch mapping</li>
-            <li>Consistent simulator buttons across different radios</li>
-            <li>Onboard screen and menu system</li>
-            <li>Free browser-based firmware updates</li>
-          </ul>
-
-          <div class="buttons">
-            <!-- //des BUY PRO BUTTON
-     This no longer goes directly to the old PayPal link.
-     It selects Pro in the checkout calculator and scrolls customer there. -->
-            <a
-              class="btn red"
-              href="#checkout"
-              onclick="selectCheckoutProduct('pro')"
-            >
-              Buy Pro
-            </a>
-            <a class="btn yellow" href="pro.html">Pro Firmware</a>
-          </div>
-
-          <p class="buy-note">
-            Recommended for pilots who want multi-protocol receiver support,
-            screen interface and more advanced control.
-          </p>
-        </div>
-
-        <!-- //des APPLE STYLE CHECKOUT
-     Clean 3-step checkout:
-     Step 1 choose product, Step 2 delivery details, Step 3 review and pay. -->
-        <div class="checkout-calculator" id="checkout">
-          <div class="checkout-header">
-            <div class="checkout-badge">SECURE CHECKOUT</div>
-            <h3>Complete Your Order</h3>
-            <p>
-              Choose your model, enter delivery details, then review before
-              payment.
-            </p>
-          </div>
-
-          <!-- //des CHECKOUT STEP INDICATOR -->
-          <div class="checkout-steps">
-            <div class="checkout-step active" id="stepDot1">1. Product</div>
-            <div class="checkout-step" id="stepDot2">2. Delivery</div>
-            <div class="checkout-step" id="stepDot3">3. Payment</div>
-          </div>
-
-          <!-- //des STEP 1 PRODUCT SELECTION -->
-          <div class="checkout-panel" id="checkoutStep1">
-            <h4>Choose Your AK SimLink</h4>
-
-            <label>
-              Product
-              <select id="checkoutProduct">
-                <option value="lite">AK SimLink Lite — RM299.90</option>
-                <option value="pro">AK SimLink Pro — RM449.90</option>
-              </select>
-            </label>
-
-            <button
-              class="btn yellow checkout-next-btn"
-              onclick="goCheckoutStep(2)"
-            >
-              Continue to Delivery
-            </button>
-          </div>
-
-          <!-- //des STEP 2 DELIVERY DETAILS -->
-          <div class="checkout-panel checkout-hidden" id="checkoutStep2">
-            <h4>Delivery Details</h4>
-
-            <div class="checkout-grid">
-              <label>
-                Ship To
-                <select id="checkoutCountry">
-                  <option value="">Select your country / region</option>
-                  <option value="malaysia">🇲🇾 Malaysia</option>
-                  <option value="singapore">🇸🇬 Singapore / Brunei</option>
-                  <option value="sea">
-                    🇹🇭 Thailand / 🇮🇩 Indonesia / 🇻🇳 Vietnam / 🇵🇭 Philippines
-                  </option>
-                  <option value="asia">
-                    🇯🇵 Japan / 🇰🇷 Korea / 🇹🇼 Taiwan / 🇭🇰 Hong Kong
-                  </option>
-                  <option value="oceania">🇦🇺 Australia / 🇳🇿 New Zealand</option>
-                  <option value="usa">🇺🇸 United States / Canada</option>
-                  <option value="europe">🇬🇧 United Kingdom / Europe</option>
-                </select>
-              </label>
-
-              <label>
-                Full Name
-                <input
-                  id="checkoutName"
-                  type="text"
-                  placeholder="Your full name"
-                />
-              </label>
-
-              <label>
-                Email
-                <input
-                  id="checkoutEmail"
-                  type="email"
-                  placeholder="you@example.com"
-                />
-              </label>
-
-              <label>
-                Phone / WhatsApp
-                <input id="checkoutPhone" type="tel" placeholder="+60..." />
-              </label>
-
-              <label class="checkout-full">
-                Delivery Address
-                <textarea
-                  id="checkoutAddress"
-                  rows="3"
-                  placeholder="Street address, unit number, building name"
-                ></textarea>
-              </label>
-
-              <label>
-                City
-                <input id="checkoutCity" type="text" placeholder="Kajang" />
-              </label>
-
-              <label>
-                State / Province
-                <input id="checkoutState" type="text" placeholder="Selangor" />
-              </label>
-
-              <label>
-                Postal Code
-                <input id="checkoutPostcode" type="text" placeholder="43000" />
-              </label>
-            </div>
-
-            <div class="checkout-actions">
-              <button class="btn yellow" onclick="goCheckoutStep(1)">
-                Back
-              </button>
-              <button class="btn red" onclick="calculateCheckout()">
-                Review Order
-              </button>
-            </div>
-          </div>
-
-          <!-- //des STEP 3 REVIEW AND PAYMENT -->
-          <div class="checkout-panel checkout-hidden" id="checkoutStep3">
-            <h4>Review Your Order</h4>
-
-            <div class="checkout-summary" id="checkoutSummary">
-              <div>
-                <span>Device</span>
-                <strong id="checkoutDevicePrice">RM0.00</strong>
-              </div>
-
-              <div>
-                <span>Shipping</span>
-                <strong id="checkoutShippingPrice">RM0.00</strong>
-              </div>
-
-              <div class="checkout-total">
-                <span>Total</span>
-                <strong id="checkoutTotalPrice">RM0.00</strong>
-              </div>
-            </div>
-
-            <div class="paypal-box" id="paypalBox">
-              <h3>🔒 Secure PayPal Checkout</h3>
-              <p>Payment is processed securely by PayPal.</p>
-              <!-- //des CHECKOUT AGREEMENT CHECKBOX -->
-              <label class="checkout-agreement">
-                <input type="checkbox" id="checkoutAgree" />
-                <span>
-                  I confirm my delivery details are correct and I understand
-                  this order will be processed after payment.
-                </span>
-              </label>
-
-              <p class="checkout-note" id="agreementWarning">
-                Please tick the confirmation box before paying.
-              </p>
-              <div id="paypal-button-container"></div>
-            </div>
-
-            <div class="checkout-actions">
-              <button class="btn yellow" onclick="goCheckoutStep(2)">
-                Back
-              </button>
-            </div>
-          </div>
-
-          <p class="checkout-note">
-            Ships from Malaysia. Tracking number will be provided after
-            dispatch.
-          </p>
-        </div>
+        <article class="firmware-card" id="build-pro">
+          <h3>Pro · ELRS, Crossfire, and FrSky</h3>
+          <ol>
+            <li>Identify the Pro board revision, onboard display, and receiver protocol you want to test first.</li>
+            <li>Match the display, USB connections, and receiver to the schematic for your Pro board revision before assembly.</li>
+            <li>For compatible Pro hardware, use the Pro updater through the UPDATE USB port.</li>
+            <li>Use the GAME USB port for simulator input. Select your receiver protocol, then check the channel monitor, calibration, and switch mapping.</li>
+            <li>Test each additional receiver protocol independently and verify the saved mapping in your simulator.</li>
+          </ol>
+          <a class="btn yellow" href="pro.html">Open Pro Updater</a>
+        </article>
       </div>
 
-      <!-- //des TRUST / PAYMENT NOTES -->
-      <div class="trust-row">
-        <div class="trust-pill">🔒 Secure PayPal Checkout</div>
-        <div class="trust-pill">🌍 Ships Worldwide</div>
-        <div class="trust-pill">🔄 Free Firmware Updates</div>
-        <div class="trust-pill">🇲🇾 Designed in Malaysia</div>
+      <div class="hardware-note">
+        <p>
+          Download the MIT-licensed Arduino source and see the reference parts list on GitHub.
+          Confirm your board revision before choosing wiring and power connections.
+        </p>
+        <a class="btn red" href="https://github.com/alfredkoh-code/ak-fpv-sim-link-updater">Source Code and Parts List</a>
       </div>
 
-      <!-- //des PAYMENT BADGES -->
-      <div
-        style="
-          margin-top: 25px;
-          display: flex;
-          justify-content: center;
-          gap: 12px;
-          flex-wrap: wrap;
-        "
-      >
-        <span class="trust-pill">🔒 Secure PayPal Checkout</span>
-        <span class="trust-pill">💳 Visa / Mastercard</span>
-        <span class="trust-pill">🌎 Worldwide Shipping</span>
-        <span class="trust-pill">📧 Order Confirmation by Email</span>
+      <div class="hardware-note" id="troubleshooting">
+        <h3>Controller or updater not detected?</h3>
+        <p>
+          Try a known USB data cable and a direct port. Check that you opened
+          the updater for your model. For Lite, follow its BOOT-button
+          instructions. For Pro, use UPDATE USB to flash and GAME USB to fly.
+          If the controller appears but the sticks do not move, check the radio
+          and receiver pairing before changing the firmware.
+        </p>
       </div>
     </section>
+
     <!-- //des FINAL CALL TO ACTION SECTION -->
     <section class="final-cta">
       <h2>Train Like You Fly</h2>
@@ -3547,45 +2811,10 @@
       </p>
 
       <div class="buttons" style="justify-content: center">
-        <a class="btn red" href="#buy">Choose Your SimLink</a>
+        <a class="btn red" href="#build">Choose Your SimLink</a>
         <a class="btn yellow" href="#firmware">Open Firmware Updater</a>
       </div>
     </section>
-
-    <!-- //des CHECKOUT SUCCESS POPUP -->
-    <div
-      class="checkout-success-overlay checkout-hidden"
-      id="checkoutSuccessPopup"
-    >
-      <div class="checkout-success-card">
-        <div class="checkout-success-icon">✓</div>
-
-        <h2>Checkout Completed</h2>
-
-        <p>
-          Thank you. Your payment was successful and your order details have
-          been recorded.
-        </p>
-
-        <div class="checkout-success-summary">
-          <p><strong>Product:</strong> <span id="successProduct"></span></p>
-          <p><strong>Name:</strong> <span id="successName"></span></p>
-          <p><strong>Email:</strong> <span id="successEmail"></span></p>
-          <p><strong>Phone:</strong> <span id="successPhone"></span></p>
-          <p>
-            <strong>Payment ID:</strong> <span id="successPaymentId"></span>
-          </p>
-        </div>
-
-        <p class="checkout-screenshot-note">
-          Please screenshot this confirmation for your record.
-        </p>
-
-        <button class="btn yellow" onclick="closeCheckoutSuccess()">
-          Done
-        </button>
-      </div>
-    </div>
 
     <footer class="premium-footer">
       <div class="footer-grid">
@@ -3626,7 +2855,7 @@
           <a href="#firmware">Firmware</a>
           <a href="#support">Support</a>
           <a href="#faq">FAQ</a>
-          <a href="#buy">Buy</a>
+          <a href="#build">Build Guides</a>
         </div>
       </div>
 
@@ -3643,7 +2872,7 @@
       <!-- //des QUICK ACTION LINKS
        These links jump directly to the most important website sections. -->
       <div class="quick-action-menu">
-        <a href="#buy" onclick="closeQuickAction()">Buy</a>
+        <a href="#build" onclick="closeQuickAction()">Build Guides</a>
         <a href="#firmware" onclick="closeQuickAction()">Firmware</a>
         <a href="#support" onclick="closeQuickAction()">Support</a>
       </div>
@@ -3659,12 +2888,6 @@
     <button class="back-to-top" id="backToTopBtn" onclick="scrollToTop()">
       ↑
     </button>
-
-    <!-- //des PAYPAL SDK
-     This loads PayPal checkout buttons.
-     Replace YOUR_PAYPAL_CLIENT_ID with your real PayPal client ID later.
-     Currency is set to MYR because AK SimLink prices are in Malaysian Ringgit. -->
-    <script src="https://www.paypal.com/sdk/js?client-id=AeFADHq6uLnB0le_9NQ3-TwVNa1iQ5yL-pY1zeftN01tjKqyRx3dErDR6Nv7BxCRaQMpp992dujEg3FG&currency=MYR&intent=capture"></script>
 
     <!-- //des IMAGE LIGHTBOX -->
     <div class="lightbox" id="lightbox">
@@ -3925,352 +3148,10 @@
       pageSections.forEach((section) => navObserver.observe(section));
 
       // ======================================================
-      // //des SHIPPING CALCULATOR + PAYPAL CHECKOUT
-      // ======================================================
-      // //des Product prices are stored here so the checkout can calculate totals.
-      // //des You can change these prices later without touching the HTML.
-      const checkoutProducts = {
-        lite: {
-          name: "AK SimLink Lite",
-          price: 299.9,
-        },
-        pro: {
-          name: "AK SimLink Pro",
-          price: 449.9,
-        },
-      };
-
-      // //des Shipping prices by region.
-      // //des Adjust these values after you confirm actual courier prices.
-      const checkoutShipping = {
-        malaysia: {
-          label: "Malaysia",
-          price: 20.0,
-        },
-        singapore: {
-          label: "Singapore / Brunei",
-          price: 65.0,
-        },
-        sea: {
-          label: "Thailand / Indonesia / Vietnam / Philippines",
-          price: 90.0,
-        },
-        asia: {
-          label: "Japan / Korea / Taiwan / Hong Kong",
-          price: 120.0,
-        },
-        oceania: {
-          label: "Australia / New Zealand",
-          price: 200.0,
-        },
-        usa: {
-          label: "United States / Canada",
-          price: 270.0,
-        },
-        europe: {
-          label: "United Kingdom / Europe",
-          price: 280.0,
-        },
-      };
-
-      // //des This stores the current checkout amount.
-      // //des PayPal reads this value when the customer clicks the PayPal button.
-      let currentCheckout = {
-        productKey: "lite",
-        countryKey: "malaysia",
-        productName: "AK SimLink Lite",
-        productPrice: 299.9,
-        shippingLabel: "Malaysia",
-        shippingPrice: 20,
-        total: 319.9,
-      };
-
-      // //des CHECKOUT STEP CONTROL
-      // //des Shows one checkout step at a time for an Apple-style checkout flow.
-      function goCheckoutStep(stepNumber) {
-        const step1 = document.getElementById("checkoutStep1");
-        const step2 = document.getElementById("checkoutStep2");
-        const step3 = document.getElementById("checkoutStep3");
-
-        const dot1 = document.getElementById("stepDot1");
-        const dot2 = document.getElementById("stepDot2");
-        const dot3 = document.getElementById("stepDot3");
-
-        [step1, step2, step3].forEach((step) => {
-          if (step) step.classList.add("checkout-hidden");
-        });
-
-        [dot1, dot2, dot3].forEach((dot) => {
-          if (dot) dot.classList.remove("active");
-        });
-
-        if (stepNumber === 1 && step1 && dot1) {
-          step1.classList.remove("checkout-hidden");
-          dot1.classList.add("active");
-        }
-
-        if (stepNumber === 2 && step2 && dot2) {
-          step2.classList.remove("checkout-hidden");
-          dot2.classList.add("active");
-        }
-
-        if (stepNumber === 3 && step3 && dot3) {
-          step3.classList.remove("checkout-hidden");
-          dot3.classList.add("active");
-        }
-      }
-
-      // //des Format number as Malaysian Ringgit.
-      function formatRM(value) {
-        return `RM${value.toFixed(2)}`;
-      }
-
-      // //des Calculates product price, shipping price, and final total.
-      // //des This only runs after the customer clicks Calculate Shipping.
-      // //des CALCULATE CHECKOUT
-      // //des Validates customer details, calculates shipping, shows total,
-      // //des then renders the PayPal checkout button.
-      function calculateCheckout() {
-        const productSelect = document.getElementById("checkoutProduct");
-        const countrySelect = document.getElementById("checkoutCountry");
-
-        const nameInput = document.getElementById("checkoutName");
-        const emailInput = document.getElementById("checkoutEmail");
-        const phoneInput = document.getElementById("checkoutPhone");
-        const addressInput = document.getElementById("checkoutAddress");
-        const cityInput = document.getElementById("checkoutCity");
-        const stateInput = document.getElementById("checkoutState");
-        const postcodeInput = document.getElementById("checkoutPostcode");
-
-        const checkoutSummary = document.getElementById("checkoutSummary");
-        const paypalBox = document.getElementById("paypalBox");
-
-        if (!productSelect || !countrySelect) return;
-
-        if (!countrySelect.value) {
-          alert("Please select your shipping destination first.");
-          return;
-        }
-
-        if (
-          !nameInput.value.trim() ||
-          !emailInput.value.trim() ||
-          !phoneInput.value.trim() ||
-          !addressInput.value.trim() ||
-          !cityInput.value.trim() ||
-          !stateInput.value.trim() ||
-          !postcodeInput.value.trim()
-        ) {
-          alert(
-            "Please complete all delivery details before calculating shipping.",
-          );
-          return;
-        }
-
-        const productKey = productSelect.value;
-        const countryKey = countrySelect.value;
-
-        const product = checkoutProducts[productKey];
-        const shipping = checkoutShipping[countryKey];
-        const total = product.price + shipping.price;
-
-        currentCheckout = {
-          productKey,
-          countryKey,
-          productName: product.name,
-          productPrice: product.price,
-          shippingLabel: shipping.label,
-          shippingPrice: shipping.price,
-          total,
-          customerName: nameInput.value.trim(),
-          customerEmail: emailInput.value.trim(),
-          customerPhone: phoneInput.value.trim(),
-          customerAddress: addressInput.value.trim(),
-          customerCity: cityInput.value.trim(),
-          customerState: stateInput.value.trim(),
-          customerPostcode: postcodeInput.value.trim(),
-        };
-
-        document.getElementById("checkoutDevicePrice").textContent = formatRM(
-          product.price,
-        );
-
-        document.getElementById("checkoutShippingPrice").textContent = formatRM(
-          shipping.price,
-        );
-
-        document.getElementById("checkoutTotalPrice").textContent =
-          formatRM(total);
-
-        // //des Move to Step 3 after all details are valid and total is calculated.
-        goCheckoutStep(3);
-        renderPayPalButton();
-      }
-
-      // //des SELECT CHECKOUT PRODUCT
-      // //des Used by Buy Lite and Buy Pro buttons.
-      // //des It chooses the correct product in the checkout calculator and scrolls there.
-      // //des SELECT CHECKOUT PRODUCT
-      // //des Used by Buy Lite and Buy Pro buttons.
-      // //des It selects the correct model and restarts checkout at Step 1.
-      function selectCheckoutProduct(productKey) {
-        const productSelect = document.getElementById("checkoutProduct");
-        const checkoutSection = document.getElementById("checkout");
-        const paypalContainer = document.getElementById(
-          "paypal-button-container",
-        );
-
-        if (productSelect) {
-          productSelect.value = productKey;
-        }
-
-        if (paypalContainer) {
-          paypalContainer.innerHTML = "";
-        }
-
-        goCheckoutStep(1);
-
-        if (checkoutSection) {
-          checkoutSection.scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-          });
-        }
-      }
-
-      // //des SHOW CHECKOUT SUCCESS POPUP
-      function showCheckoutSuccess(details, data) {
-        document.getElementById("successProduct").textContent =
-          currentCheckout.productName;
-
-        document.getElementById("successName").textContent =
-          currentCheckout.customerName;
-
-        document.getElementById("successEmail").textContent =
-          currentCheckout.customerEmail;
-
-        document.getElementById("successPhone").textContent =
-          currentCheckout.customerPhone;
-
-        document.getElementById("successPaymentId").textContent =
-          details.id || data.orderID;
-
-        document
-          .getElementById("checkoutSuccessPopup")
-          .classList.remove("checkout-hidden");
-      }
-
-      // //des CLOSE CHECKOUT SUCCESS POPUP
-      function closeCheckoutSuccess() {
-        document
-          .getElementById("checkoutSuccessPopup")
-          .classList.add("checkout-hidden");
-      }
-
-      // //des Renders PayPal checkout button.
-      // //des PayPal will charge the current total when customer clicks the button.
-      // //des Renders PayPal checkout button only after shipping is calculated.
-      // //des This avoids PayPal button breaking when rendered inside a hidden box.
-      function renderPayPalButton() {
-        const paypalContainer = document.getElementById(
-          "paypal-button-container",
-        );
-
-        if (!paypalContainer) return;
-
-        paypalContainer.innerHTML = "";
-
-        if (typeof paypal === "undefined") {
-          paypalContainer.innerHTML =
-            "<p class='checkout-note'>PayPal is not loaded yet. Check your PayPal client ID.</p>";
-          return;
-        }
-
-        paypal
-          .Buttons({
-            style: {
-              layout: "vertical",
-
-              color: "gold",
-
-              shape: "pill",
-
-              label: "paypal",
-            },
-
-            // //des Creates the PayPal order using the latest calculated total.
-            createOrder: function (data, actions) {
-              const checkoutAgree = document.getElementById("checkoutAgree");
-
-              if (!checkoutAgree || !checkoutAgree.checked) {
-                alert("Please confirm your delivery details before payment.");
-                return;
-              }
-              return actions.order.create({
-                purchase_units: [
-                  {
-                    // //des PAYPAL ORDER DESCRIPTION
-                    // //des Sends order and delivery details into PayPal transaction notes.
-                    description:
-                      `${currentCheckout.productName}\n` +
-                      `Name: ${currentCheckout.customerName}\n` +
-                      `Email: ${currentCheckout.customerEmail}\n` +
-                      `Phone: ${currentCheckout.customerPhone}\n` +
-                      `Address: ${currentCheckout.customerAddress}\n` +
-                      `${currentCheckout.customerCity}\n` +
-                      `${currentCheckout.customerState}\n` +
-                      `${currentCheckout.customerPostcode}\n` +
-                      `Shipping: ${currentCheckout.shippingLabel}`,
-                    amount: {
-                      currency_code: "MYR",
-                      value: currentCheckout.total.toFixed(2),
-                      breakdown: {
-                        item_total: {
-                          currency_code: "MYR",
-                          value: currentCheckout.productPrice.toFixed(2),
-                        },
-                        shipping: {
-                          currency_code: "MYR",
-                          value: currentCheckout.shippingPrice.toFixed(2),
-                        },
-                      },
-                    },
-                    items: [
-                      {
-                        name: currentCheckout.productName,
-                        quantity: "1",
-                        unit_amount: {
-                          currency_code: "MYR",
-                          value: currentCheckout.productPrice.toFixed(2),
-                        },
-                      },
-                    ],
-                  },
-                ],
-              });
-            },
-
-            onApprove: function (data, actions) {
-              return actions.order.capture().then(function (details) {
-                showCheckoutSuccess(details, data);
-              });
-            },
-
-            onError: function (err) {
-              console.error("PayPal Checkout Error:", err);
-              alert(
-                "PayPal checkout error. Please try again or contact support.",
-              );
-            },
-          })
-          .render("#paypal-button-container");
-      }
-
-      // ======================================================
       // //des FLOATING QUICK ACTION MENU
       // ======================================================
       // //des This controls the round + button at bottom-left.
-      // //des When clicked, it opens quick links for Buy, Firmware, and Support.
+      // //des When clicked, it opens quick links for Build Guides, Firmware, and Support.
       const quickAction = document.getElementById("quickAction");
 
       function toggleQuickAction() {
