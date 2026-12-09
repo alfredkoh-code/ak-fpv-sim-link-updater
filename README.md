@@ -11,7 +11,7 @@ The firmware downloads and guides are free. You supply the hardware. The Arduino
 
 ## Hardware files and PCB ordering
 
-[Open the complete build guide and downloads](https://alfredkoh-code.github.io/ak-fpv-sim-link-updater/build-guide.html). The [July 6 EasyEDA Pro project](hardware/AK-SimLink-EasyEDA-Pro-2026-07-06.epro2) contains PCB1 for Lite and PCB2 for Pro. The [hardware folder](hardware/) includes both schematic PDFs, both PCB drawings, reference parts lists, the Lite DXF and the Pro STEP model.
+[Compare Lite and Pro](https://alfredkoh-code.github.io/ak-fpv-sim-link-updater/build-guide.html), or go straight to the [Lite guide](https://alfredkoh-code.github.io/ak-fpv-sim-link-updater/build-lite.html) or the [Pro guide](https://alfredkoh-code.github.io/ak-fpv-sim-link-updater/build-pro.html). The [July 6 EasyEDA Pro project](hardware/AK-SimLink-EasyEDA-Pro-2026-07-06.epro2) contains PCB1 for Lite and PCB2 for Pro. The [hardware folder](hardware/) includes both schematic PDFs, both PCB drawings, reference parts lists, the Lite DXF and the Pro STEP model.
 
 The project is editable source for exporting a board-specific Gerber ZIP after DRC and revision checks. For Pro, verify the receiver +5 V feed before fabrication. The archived PCB2 netlist leaves U1 pad 21 off that rail.
 

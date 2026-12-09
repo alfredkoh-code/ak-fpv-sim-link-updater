@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Step-by-step AK SimLink Pro assembly, wiring, flashing and simulator setup, with PCB drawings and firmware links.">
+  <title>Pro build guide | AK SimLink</title>
+  <link rel="stylesheet" href="build.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Build navigation">
+      <a href="index.html">AK SimLink</a>
+      <a href="build-guide.html">Compare models</a>
+      <a href="build-lite.html">Lite guide</a>
+      <a href="build-pro.html" aria-current="page">Pro guide</a>
+      <a href="build-guide.html#pcb-order">PCB ordering</a>
+      <a href="#firmware">Firmware</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Build AK SimLink Pro</h1>
+      <p>Follow the illustrated steps to assemble, flash and test your Pro adapter.</p>
+    </div>
+
+    <section class="card" id="pro">
+      <h2>Pro · PCB2</h2>
+      <p>The reference layout uses a 44-pin ESP32-S3 N16R8 development board, a 1.54-inch 240 × 240 ST7789 SPI TFT, and separate ExpressLRS, Crossfire Nano and FrSky SBUS receiver positions.</p>
+      <ul class="actions">
+        <li><a class="button" href="hardware/Pro-Schematic.pdf">View schematic PDF</a></li>
+        <li><a class="button" href="hardware/Pro-PCB2-Layout.pdf">View PCB drawing</a></li>
+        <li><a class="button" href="hardware/Pro-Reference-BOM.csv" download>Download parts list</a></li>
+        <li><a class="button" href="hardware/Pro-PCB2-Mechanical-2026-07-23.step" download>Download STEP model</a></li>
+      </ul>
+      <p class="check"><strong>Prototype power check before ordering or assembly.</strong> The archived PCB2 netlist leaves the ESP32 module's U1 pad 21 (5 V) off the shared receiver +5 V net. Confirm how your working unit feeds that rail, then record the verified connection in your board revision and run the design-rule check. The STEP model is a separate July 23 mechanical snapshot.</p>
+      <ol class="steps">
+        <li>
+          <h3>Match the modules and inspect PCB2</h3>
+          <p>Open <strong>AK SimLink Pro → PCB2</strong> in EasyEDA Pro. Check that the ESP32 headers, receiver footprints, display connector and mounting holes match your parts. Verify the receiver rail before exporting this board.</p>
+          <div class="board-view">
+            <figure class="drawing tall">
+              <a href="hardware/previews/pro-layout.png"><img src="hardware/previews/pro-layout.png" width="740" height="1360" alt="EasyEDA Pro PCB2 with display at top, switches and ESP32 in the middle and three receiver footprints at the bottom" loading="lazy"></a>
+              <figcaption>PCB2 placement view. Select the image to enlarge it.</figcaption>
+            </figure>
+            <ul class="labels">
+              <li><strong>Top · U3</strong>ST7789 display with its SPI header along the top edge.</li>
+              <li><strong>Middle · SW1–SW3 and U1</strong>Back, Enter and Next buttons above the ESP32 module.</li>
+              <li><strong>Bottom · RX positions</strong>ExpressLRS on the left, Crossfire Nano in the middle and FrSky on the right.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <h3>Assemble the controls and display</h3>
+          <p>On a verified revision, fit the passive components and MOSFETs first, then the ESP32, switches and display. Check display pin order before powering it.</p>
+          <figure class="drawing">
+            <a href="hardware/Pro-Schematic.pdf"><img src="hardware/previews/pro-schematic.png" width="1790" height="975" alt="Pro schematic showing the display on the left, ESP32 and buttons below, and the three receiver circuits and their 5 V connections along the top" loading="lazy"></a>
+            <figcaption>Pro schematic. Select the drawing for a zoomable PDF. Verify the receiver +5 V feed highlighted in the power check above.</figcaption>
+          </figure>
+          <div class="table-scroll pins"><table>
+            <caption>Pro display, controls and receiver signals in v2.2.3</caption>
+            <thead><tr><th scope="col">Connection</th><th scope="col">Firmware pin</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ST7789 SCK / MOSI / CS</th><td>GPIO36 / GPIO35 / GPIO10</td></tr>
+              <tr><th scope="row">ST7789 DC / RESET / backlight</th><td>GPIO11 / GPIO12 / GPIO9</td></tr>
+              <tr><th scope="row">Back / Enter / Next</th><td>GPIO6 / GPIO46 / GPIO8</td></tr>
+              <tr><th scope="row">ESP32 RX / TX for ELRS</th><td>GPIO4 / GPIO3</td></tr>
+              <tr><th scope="row">Crossfire input / FrSky SBUS input</th><td>GPIO13 / GPIO21</td></tr>
+            </tbody>
+          </table></div>
+        </li>
+        <li>
+          <h3>Add and verify one receiver at a time</h3>
+          <p>Start with ExpressLRS. Before fitting the next receiver, check the selected receiver's supply voltage, switched return, pad order and any bind connection against the schematic.</p>
+        </li>
+        <li>
+          <h3>Flash Pro v2.2.3</h3>
+          <p>On hardware with separate ports, follow the sequence below. On custom hardware, confirm which socket exposes native USB and which uses the serial bridge.</p>
+          <ol class="flow" aria-label="Pro flashing sequence">
+            <li data-step="A"><strong>UPDATE USB → PC</strong>Connect the update port with a data cable.</li>
+            <li data-step="B"><strong>Install v2.2.3</strong>Open the <a href="pro.html">Pro updater</a> and install the Pro firmware.</li>
+            <li data-step="C"><strong>GAME USB → PC</strong>Reconnect via the game port for simulator input.</li>
+          </ol>
+        </li>
+        <li>
+          <h3>Calibrate and check your switches</h3>
+          <ol class="flow" aria-label="Pro first flight sequence">
+            <li data-step="A"><strong>Pick one protocol</strong>Select the installed receiver manually and confirm live channel values.</li>
+            <li data-step="B"><strong>Calibrate inputs</strong>Calibrate the sticks and use the switch test to verify arm and reset in the sim.</li>
+            <li data-step="C"><strong>Check auto detection</strong>Repeat with each installed receiver, then test automatic selection.</li>
+          </ol>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card" id="firmware">
+      <h2>Pro firmware and source</h2>
+      <ul class="actions">
+        <li><a class="button primary" href="pro.html">Open the Pro updater · v2.2.3</a></li>
+        <li><a class="button" href="https://github.com/alfredkoh-code/ak-fpv-sim-link-updater/tree/main/src/SimLinkPro">View Arduino source</a></li>
+        <li><a class="button" href="build-guide.html#pcb-order">PCB project and ordering steps</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer><a href="index.html">AK SimLink home</a> · <a href="https://github.com/alfredkoh-code/ak-fpv-sim-link-updater/issues">Report a build result or issue</a></footer>
+</body>
+</html>

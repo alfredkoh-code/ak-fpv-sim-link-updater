@@ -3,245 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Build AK SimLink Lite or Pro. Find EasyEDA PCB projects, schematics, parts lists, firmware source and browser updaters.">
-  <title>Build Guides &amp; Hardware Files | AK SimLink</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0b0f14;
-      --panel: #141a22;
-      --ink: #f5f6f8;
-      --muted: #b5beca;
-      --accent: #ffc400;
-      --line: #34404e;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-padding-top: 1rem; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
-    a { color: var(--accent); text-underline-offset: .2em; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    header, main, footer { width: min(68rem, calc(100% - 2rem)); margin-inline: auto; }
-    nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
-    nav a:first-child { margin-right: auto; font-weight: 750; color: var(--ink); }
-    h1, h2, h3 { line-height: 1.18; }
-    h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 4.4rem); letter-spacing: -.045em; }
-    h2 { font-size: clamp(1.65rem, 4vw, 2.45rem); letter-spacing: -.025em; }
-    h3 { margin-top: 1.8rem; }
-    .intro { padding-block: 3.25rem 1rem; max-width: 46rem; }
-    .intro p, .note { color: var(--muted); }
-    .actions { display: flex; flex-wrap: wrap; gap: .7rem; padding: 0; list-style: none; }
-    .button { display: inline-block; border: 1px solid var(--line); border-radius: .55rem; padding: .5rem .85rem; font-weight: 650; text-decoration: none; }
-    .primary { background: var(--accent); color: #131313; border-color: var(--accent); }
-    section { margin: 2.4rem 0; }
-    .card { background: var(--panel); border: 1px solid var(--line); border-radius: .8rem; padding: clamp(1rem, 4vw, 2rem); }
-    .card h2 { margin-top: 0; }
-    li + li { margin-top: .35rem; }
-    ol { padding-left: 1.5rem; }
-    .steps { list-style: none; counter-reset: build-step; margin: 1.6rem 0 0; padding: 0; }
-    .steps > li { counter-increment: build-step; position: relative; margin: 0; padding: 1.05rem 0 1.15rem 2.8rem; border-top: 1px solid var(--line); }
-    .steps > li::before {
-      content: counter(build-step); position: absolute; inset: 1rem auto auto 0;
-      display: grid; place-items: center; width: 2rem; height: 2rem;
-      border: 1px solid var(--accent); border-radius: 50%; color: var(--accent);
-      font-size: .9rem; font-weight: 750;
-    }
-    .steps h3 { margin: 0 0 .35rem; font-size: 1.15rem; }
-    .steps p { margin: 0; color: var(--muted); }
-    .board-view { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 1rem; align-items: center; }
-    figure { margin: 1rem 0 0; }
-    .board-view figure { margin: 0; }
-    .drawing img { display: block; width: 100%; height: auto; background: #050505; border: 1px solid var(--line); border-radius: .6rem; }
-    .drawing.tall img { max-height: 31rem; object-fit: contain; }
-    figcaption { margin-top: .45rem; color: var(--muted); font-size: .9rem; }
-    .labels { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
-    .labels li, .flow li {
-      margin: 0; padding: .62rem .8rem; border: 1px solid var(--line);
-      border-radius: .55rem; background: var(--bg); color: var(--muted);
-    }
-    .labels strong, .flow strong { display: block; color: var(--ink); }
-    .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .55rem; list-style: none; padding: 0; margin: .85rem 0 0; }
-    .flow li::before { content: attr(data-step); color: var(--accent); font-size: .8rem; font-weight: 750; }
-    .pins { margin-top: .8rem; font-size: .9rem; }
-    .pins th:first-child { width: 52%; }
-    @media (max-width: 48rem) {
-      .board-view { grid-template-columns: 1fr; }
-      .steps > li { padding-left: 2.5rem; }
-    }
-    .check { border-left: .25rem solid var(--accent); padding: .65rem 1rem; background: #252319; }
-    .table-scroll { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; text-align: left; }
-    th, td { padding: .55rem .75rem; border-bottom: 1px solid var(--line); }
-    caption { text-align: left; color: var(--muted); margin-bottom: .45rem; }
-    code { overflow-wrap: anywhere; }
-    footer { padding-block: 1rem 2rem; color: var(--muted); border-top: 1px solid var(--line); }
-  </style>
+  <meta name="description" content="Compare the AK SimLink Lite and Pro and choose the build guide that matches your FPV radio and setup.">
+  <title>Choose your build | AK SimLink</title>
+  <link rel="stylesheet" href="build.css">
 </head>
 <body>
   <header>
-    <nav aria-label="Main navigation">
+    <nav aria-label="Build navigation">
       <a href="index.html">AK SimLink</a>
-      <a href="#lite">Lite</a>
-      <a href="#pro">Pro</a>
+      <a href="build-guide.html" aria-current="page">Compare models</a>
+      <a href="build-lite.html">Lite guide</a>
+      <a href="build-pro.html">Pro guide</a>
       <a href="#pcb-order">PCB ordering</a>
       <a href="#firmware">Firmware</a>
     </nav>
   </header>
   <main>
     <div class="intro">
-      <h1>Build your AK SimLink</h1>
-      <p>Use your real FPV radio wirelessly in a simulator. Start with Lite for ExpressLRS, or build Pro for its screen and support for multiple receiver protocols.</p>
-      <ul class="actions">
-        <li><a class="button primary" href="#lite">Start with Lite</a></li>
-        <li><a class="button" href="#pro">Build the Pro</a></li>
-        <li><a class="button" href="hardware/AK-SimLink-EasyEDA-Pro-2026-07-06.epro2" download>Download EasyEDA Pro project</a></li>
-      </ul>
+      <h1>Choose your AK SimLink</h1>
+      <p>Both models connect your FPV radio wirelessly to a simulator. Choose based on your radio protocol and the controls you want on the adapter.</p>
     </div>
 
-    <section class="card" id="lite">
-      <h2>Lite · PCB1</h2>
-      <p>The archived project uses an 18-pin ESP32-S3 Super Mini footprint, a serial BETAFPV ExpressLRS Lite receiver, a bind button and a receiver power-switch circuit. Match the exact module pinout and receiver pad order to the layout before buying parts.</p>
-      <ul class="actions">
-        <li><a class="button" href="hardware/Lite-Schematic.pdf">View schematic PDF</a></li>
-        <li><a class="button" href="hardware/Lite-PCB1-Layout.pdf">View PCB drawing</a></li>
-        <li><a class="button" href="hardware/Lite-Reference-BOM.csv" download>Download parts list</a></li>
-        <li><a class="button" href="hardware/Lite-Schematic.dxf" download>Download schematic DXF</a></li>
-      </ul>
-      <ol class="steps">
-        <li>
-          <h3>Match and lay out the parts</h3>
-          <p>Check U2 against the 18-pin ESP32-S3 Super Mini footprint and match the orientation of U3. Use a serial CRSF receiver in the same band as your radio. The listed BETAFPV ELRS Lite is 2.4 GHz.</p>
-          <div class="board-view">
-            <figure class="drawing tall">
-              <a href="hardware/previews/lite-layout.png"><img src="hardware/previews/lite-layout.png" width="800" height="1360" alt="EasyEDA Lite PCB1, with ESP32 at the top, bind switch in the middle and receiver pads at the bottom" loading="lazy"></a>
-              <figcaption>PCB1 placement view. Select the image to enlarge it.</figcaption>
-            </figure>
-            <ul class="labels">
-              <li><strong>Top · U2</strong>ESP32-S3 Super Mini. Match its USB orientation and pin labels to the footprint.</li>
-              <li><strong>Middle · SW1, R1, R2, Q1</strong>Bind button and receiver power-switch circuit.</li>
-              <li><strong>Bottom · U3, C1, C2</strong>Receiver connection and its decoupling capacitors.</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <h3>Check PCB1 and assemble</h3>
-          <p>In EasyEDA Pro, open <strong>AK SimLink Lite → PCB1</strong> and check the outline, routing and footprints. With USB disconnected, fit R1, R2, C1, C2, Q1 and SW1 first. Then fit U2 and U3. Check for a short between 5 V and ground before connecting USB.</p>
-          <figure class="drawing">
-            <a href="hardware/Lite-Schematic.pdf"><img src="hardware/previews/lite-schematic.png" width="730" height="445" alt="Lite schematic showing ESP32 and receiver, with Q1 switching the receiver return and SW1 connecting the bind input to ground" loading="lazy"></a>
-            <figcaption>Q1 switches the receiver return for power-cycle binding. Select the drawing for the full schematic.</figcaption>
-          </figure>
-        </li>
-        <li>
-          <h3>Check the firmware pin map</h3>
-          <p>These are the v1.5.1 assignments. Confirm them against your module pinout before wiring a variant.</p>
-          <div class="table-scroll pins"><table>
-            <caption>Lite signals at the ESP32-S3</caption>
-            <thead><tr><th scope="col">Connection</th><th scope="col">Firmware pin</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Receiver TX → ESP32 RX</th><td>GPIO4</td></tr>
-              <tr><th scope="row">Receiver RX ← ESP32 TX</th><td>GPIO3</td></tr>
-              <tr><th scope="row">Q1 power control / SW1 bind</th><td>GPIO5 / GPIO6</td></tr>
-              <tr><th scope="row">Status LED</th><td>GPIO48 in the sketch. Confirm on your module.</td></tr>
-            </tbody>
-          </table></div>
-        </li>
-        <li>
-          <h3>Flash Lite v1.5.1</h3>
-          <p>Open the <a href="lite.html">Lite updater</a> in desktop Chrome or Edge and use a USB data cable.</p>
-          <ol class="flow" aria-label="Lite flashing sequence">
-            <li data-step="A"><strong>Enter BOOT mode</strong>Hold BOOT while reconnecting USB.</li>
-            <li data-step="B"><strong>Install v1.5.1</strong>Select the Lite firmware and wait for installation to finish.</li>
-            <li data-step="C"><strong>Reconnect normally</strong>Unplug and reconnect the adapter with BOOT released.</li>
-          </ol>
-        </li>
-        <li>
-          <h3>Bind, calibrate and fly</h3>
-          <p>Pair your radio using the receiver's ExpressLRS procedure. On the reference switching circuit, holding SW1 for roughly three seconds power-cycles the receiver.</p>
-          <ol class="flow" aria-label="Lite first flight sequence">
-            <li data-step="A"><strong>Radio → receiver</strong>Power on the bound radio and leave its USB port unplugged.</li>
-            <li data-step="B"><strong>Lite → PC</strong>Check all four stick axes and a switch in Windows <code>joy.cpl</code> or the sim's input screen.</li>
-            <li data-step="C"><strong>Calibrate → fly</strong>Calibrate the sticks and fly through a gate.</li>
-          </ol>
-        </li>
-      </ol>
-    </section>
+    <div class="model-grid">
+      <article class="card model-card" id="lite">
+        <div class="image-frame">
+          <img src="hardware/previews/lite-layout.png" width="800" height="1360" alt="AK SimLink Lite PCB1 layout with one receiver position">
+        </div>
+        <h2>AK SimLink Lite</h2>
+        <p class="choice"><strong>Choose Lite if you fly ExpressLRS and want a simple first build.</strong></p>
+        <ul>
+          <li>One ExpressLRS receiver</li>
+          <li>Bind button and status LED</li>
+          <li>Compact PCB1 with fewer parts</li>
+        </ul>
+        <a class="button primary" href="build-lite.html">Open the Lite build guide</a>
+      </article>
 
-    <section class="card" id="pro">
-      <h2>Pro · PCB2</h2>
-      <p>The reference layout uses a 44-pin ESP32-S3 N16R8 development board, a 1.54-inch 240 × 240 ST7789 SPI TFT, and separate ExpressLRS, Crossfire Nano and FrSky SBUS receiver positions.</p>
-      <ul class="actions">
-        <li><a class="button" href="hardware/Pro-Schematic.pdf">View schematic PDF</a></li>
-        <li><a class="button" href="hardware/Pro-PCB2-Layout.pdf">View PCB drawing</a></li>
-        <li><a class="button" href="hardware/Pro-Reference-BOM.csv" download>Download parts list</a></li>
-        <li><a class="button" href="hardware/Pro-PCB2-Mechanical-2026-07-23.step" download>Download STEP model</a></li>
-      </ul>
-      <p class="check"><strong>Prototype power check before ordering or assembly.</strong> The archived PCB2 netlist leaves the ESP32 module's U1 pad 21 (5 V) off the shared receiver +5 V net. Confirm how your working unit feeds that rail, then record the verified connection in your board revision and run the design-rule check. The STEP model is a separate July 23 mechanical snapshot.</p>
-      <ol class="steps">
-        <li>
-          <h3>Match the modules and inspect PCB2</h3>
-          <p>Open <strong>AK SimLink Pro → PCB2</strong> in EasyEDA Pro. Check that the ESP32 headers, receiver footprints, display connector and mounting holes match your parts. Verify the receiver rail before exporting this board.</p>
-          <div class="board-view">
-            <figure class="drawing tall">
-              <a href="hardware/previews/pro-layout.png"><img src="hardware/previews/pro-layout.png" width="740" height="1360" alt="EasyEDA Pro PCB2 with display at top, switches and ESP32 in the middle and three receiver footprints at the bottom" loading="lazy"></a>
-              <figcaption>PCB2 placement view. Select the image to enlarge it.</figcaption>
-            </figure>
-            <ul class="labels">
-              <li><strong>Top · U3</strong>ST7789 display with its SPI header along the top edge.</li>
-              <li><strong>Middle · SW1–SW3 and U1</strong>Back, Enter and Next buttons above the ESP32 module.</li>
-              <li><strong>Bottom · RX positions</strong>ExpressLRS on the left, Crossfire Nano in the middle and FrSky on the right.</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <h3>Assemble the controls and display</h3>
-          <p>On a verified revision, fit the passive components and MOSFETs first, then the ESP32, switches and display. Check display pin order before powering it.</p>
-          <figure class="drawing">
-            <a href="hardware/Pro-Schematic.pdf"><img src="hardware/previews/pro-schematic.png" width="1790" height="975" alt="Pro schematic showing the display on the left, ESP32 and buttons below, and the three receiver circuits and their 5 V connections along the top" loading="lazy"></a>
-            <figcaption>Pro schematic. Select the drawing for a zoomable PDF. Verify the receiver +5 V feed highlighted in the power check above.</figcaption>
-          </figure>
-          <div class="table-scroll pins"><table>
-            <caption>Pro display, controls and receiver signals in v2.2.3</caption>
-            <thead><tr><th scope="col">Connection</th><th scope="col">Firmware pin</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">ST7789 SCK / MOSI / CS</th><td>GPIO36 / GPIO35 / GPIO10</td></tr>
-              <tr><th scope="row">ST7789 DC / RESET / backlight</th><td>GPIO11 / GPIO12 / GPIO9</td></tr>
-              <tr><th scope="row">Back / Enter / Next</th><td>GPIO6 / GPIO46 / GPIO8</td></tr>
-              <tr><th scope="row">ESP32 RX / TX for ELRS</th><td>GPIO4 / GPIO3</td></tr>
-              <tr><th scope="row">Crossfire input / FrSky SBUS input</th><td>GPIO13 / GPIO21</td></tr>
-            </tbody>
-          </table></div>
-        </li>
-        <li>
-          <h3>Add and verify one receiver at a time</h3>
-          <p>Start with ExpressLRS. Before fitting the next receiver, check the selected receiver's supply voltage, switched return, pad order and any bind connection against the schematic.</p>
-        </li>
-        <li>
-          <h3>Flash Pro v2.2.3</h3>
-          <p>On hardware with separate ports, follow the sequence below. On custom hardware, confirm which socket exposes native USB and which uses the serial bridge.</p>
-          <ol class="flow" aria-label="Pro flashing sequence">
-            <li data-step="A"><strong>UPDATE USB → PC</strong>Connect the update port with a data cable.</li>
-            <li data-step="B"><strong>Install v2.2.3</strong>Open the <a href="pro.html">Pro updater</a> and install the Pro firmware.</li>
-            <li data-step="C"><strong>GAME USB → PC</strong>Reconnect via the game port for simulator input.</li>
-          </ol>
-        </li>
-        <li>
-          <h3>Calibrate and check your switches</h3>
-          <ol class="flow" aria-label="Pro first flight sequence">
-            <li data-step="A"><strong>Pick one protocol</strong>Select the installed receiver manually and confirm live channel values.</li>
-            <li data-step="B"><strong>Calibrate inputs</strong>Calibrate the sticks and use the switch test to verify arm and reset in the sim.</li>
-            <li data-step="C"><strong>Check auto detection</strong>Repeat with each installed receiver, then test automatic selection.</li>
-          </ol>
-        </li>
-      </ol>
-    </section>
+      <article class="card model-card" id="pro">
+        <div class="image-frame">
+          <img src="hardware/previews/pro-layout.png" width="740" height="1360" alt="AK SimLink Pro PCB2 layout with a display and three receiver positions">
+        </div>
+        <h2>AK SimLink Pro</h2>
+        <p class="choice"><strong>Choose Pro if you use Crossfire or FrSky SBUS, switch between radios, or want an onboard screen.</strong></p>
+        <ul>
+          <li>ExpressLRS, Crossfire and FrSky SBUS support</li>
+          <li>Screen, channel calibration and switch mapping</li>
+          <li>PCB2 build with a receiver power check before ordering</li>
+        </ul>
+        <a class="button primary" href="build-pro.html">Open the Pro build guide</a>
+      </article>
+    </div>
 
     <section class="card" id="pcb-order">
       <h2>How to order a PCB</h2>
       <p>The editable July 6 EasyEDA Pro project contains both boards. The PDFs, DXF and STEP are for viewing and mechanical reference. A fabrication order uses a Gerber ZIP with drill data.</p>
       <ol class="steps">
         <li><a href="hardware/AK-SimLink-EasyEDA-Pro-2026-07-06.epro2" download>Download the EasyEDA Pro project</a> and import it with <strong>File → Import → EasyEDA Professional</strong>. Open <strong>PCB1</strong> for Lite or <strong>PCB2</strong> for Pro.</li>
-        <li>Resolve the board-specific checks above. Run <strong>Design → Check DRC</strong> and clear unintended unrouted connections and errors. Compare the finished layout with the actual components and test the revision before ordering a batch.</li>
+        <li>Resolve the board-specific checks in the <a href="build-lite.html">Lite guide</a> or <a href="build-pro.html">Pro guide</a>. Run <strong>Design → Check DRC</strong> and clear unintended unrouted connections and errors. Compare the finished layout with the actual components and test the revision before ordering a batch.</li>
         <li>Use <strong>File → Export → PCB Fabrication File (Gerber)</strong>. Preview the exported copper, mask, silkscreen, board outline and drill layers. Upload that board's ZIP to <a href="https://jlcpcb.com/quote">JLCPCB's quote page</a> or another fabrication service to order bare boards.</li>
-        <li>For factory assembly, export the matching board's BOM and pick-and-place file from EasyEDA Pro and verify the part matches and placement rotations with the assembler. The reference CSVs on this page are shopping and assembly references.</li>
+        <li>For factory assembly, export the matching board's BOM and pick-and-place file from EasyEDA Pro and verify the part matches and placement rotations with the assembler. The reference CSVs on the model pages are shopping and assembly references.</li>
       </ol>
       <p class="note">This archive contains editable layouts. Manufacturer-ready Gerber, drill ZIP and placement exports are not included.</p>
       <p><a href="https://prodocs.easyeda.com/en/import-export/import-easyeda-pro/index.html">EasyEDA Pro import instructions</a> · <a href="https://prodocs.easyeda.com/en/pcb/export-pcb-fabrication-file-gerber/index.html">EasyEDA Pro Gerber export instructions</a></p>
