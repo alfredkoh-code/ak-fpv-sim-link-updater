@@ -58,10 +58,54 @@
       <h2>How to order a PCB</h2>
       <p>The editable July 6 EasyEDA Pro project contains both boards. The PDFs, DXF and STEP are for viewing and mechanical reference. A fabrication order uses a Gerber ZIP with drill data.</p>
       <ol class="steps">
-        <li><a href="hardware/AK-SimLink-EasyEDA-Pro-2026-07-06.epro2" download>Download the EasyEDA Pro project</a> and import it with <strong>File → Import → EasyEDA Professional</strong>. Open <strong>PCB1</strong> for Lite or <strong>PCB2</strong> for Pro.</li>
-        <li>Resolve the board-specific checks in the <a href="build-lite.html">Lite guide</a> or <a href="build-pro.html">Pro guide</a>. Run <strong>Design → Check DRC</strong> and clear unintended unrouted connections and errors. Compare the finished layout with the actual components and test the revision before ordering a batch.</li>
-        <li>Use <strong>File → Export → PCB Fabrication File (Gerber)</strong>. Preview the exported copper, mask, silkscreen, board outline and drill layers. Upload that board's ZIP to <a href="https://jlcpcb.com/quote">JLCPCB's quote page</a> or another fabrication service to order bare boards.</li>
-        <li>For factory assembly, export the matching board's BOM and pick-and-place file from EasyEDA Pro and verify the part matches and placement rotations with the assembler. The reference CSVs on the model pages are shopping and assembly references.</li>
+        <li>
+          <h3>Import the project and choose a board</h3>
+          <p><a href="hardware/AK-SimLink-EasyEDA-Pro-2026-07-06.epro2" download>Download the EasyEDA Pro project</a>. Open the model's PCB document after import.</p>
+          <figure class="visual-aid">
+            <div class="menu-path" aria-label="EasyEDA Pro import menu"><kbd>File</kbd><span>→</span><kbd>Import</kbd><span>→</span><kbd>EasyEDA Professional</kbd></div>
+            <div class="project-branches">
+              <a href="build-lite.html"><img src="hardware/previews/lite-layout.png" width="800" height="1360" alt="" loading="lazy"><span><strong>Lite · PCB1</strong>One receiver position</span></a>
+              <a href="build-pro.html"><img src="hardware/previews/pro-layout.png" width="740" height="1360" alt="" loading="lazy"><span><strong>Pro · PCB2</strong>Display and three receiver positions</span></a>
+            </div>
+            <figcaption>Both boards are inside the same project. Open only the PCB document for the model you are ordering.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3>Check the board before export</h3>
+          <p>Resolve the board-specific checks in the <a href="build-lite.html">Lite guide</a> or <a href="build-pro.html">Pro guide</a>. Compare the layout with the actual components and test the revision before ordering a batch.</p>
+          <figure class="visual-aid">
+            <div class="menu-path" aria-label="EasyEDA Pro design-rule check menu"><kbd>Design</kbd><span>→</span><kbd>Check DRC</kbd></div>
+            <ul class="checkpoints">
+              <li><strong>Unrouted or unexpected connection?</strong>Trace it on the board and compare it with the schematic.</li>
+              <li><strong>Reported a clearance error?</strong>Resolve it and run the check again before exporting.</li>
+              <li><strong>Building Pro?</strong>Confirm the receiver +5 V feed against the working unit.</li>
+            </ul>
+            <figcaption>Use DRC to check the layout. Check footprint fit and the Pro power feed against real hardware.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3>Export and preview the Gerber ZIP</h3>
+          <p>Preview the exported board, then upload that board's ZIP to <a href="https://jlcpcb.com/quote">JLCPCB's quote page</a> or another fabrication service to order bare boards.</p>
+          <figure class="visual-aid">
+            <div class="menu-path" aria-label="EasyEDA Pro Gerber export menu"><kbd>File</kbd><span>→</span><kbd>Export</kbd><span>→</span><kbd>PCB Fabrication File (Gerber)</kbd></div>
+            <div class="package">
+              <strong>One ZIP per board</strong>
+              <ul><li>Copper</li><li>Solder mask</li><li>Silkscreen</li><li>Board outline</li><li>Drill data</li></ul>
+            </div>
+            <figcaption>Look for the outline and drill data in the preview, as well as the copper, mask and silkscreen.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <h3>Choose bare board or factory assembly</h3>
+          <p>If ordering assembly, export the matching board's BOM and pick-and-place file in EasyEDA Pro. Verify part matches and placement rotations with the assembler. Use the model pages' reference CSVs as shopping lists.</p>
+          <figure class="visual-aid">
+            <div class="project-branches order-types">
+              <div><strong>Bare PCB</strong><span class="file-chip">Gerber ZIP</span><small>Fabricated board only</small></div>
+              <div><strong>Factory assembly</strong><span class="file-chip">Gerber ZIP</span><span class="file-chip">BOM</span><span class="file-chip">Pick-and-place</span><small>Match all files to the same PCB revision.</small></div>
+            </div>
+            <figcaption>A BOM identifies the parts. Pick-and-place identifies their positions and rotations.</figcaption>
+          </figure>
+        </li>
       </ol>
       <p class="note">This archive contains editable layouts. Manufacturer-ready Gerber, drill ZIP and placement exports are not included.</p>
       <p><a href="https://prodocs.easyeda.com/en/import-export/import-easyeda-pro/index.html">EasyEDA Pro import instructions</a> · <a href="https://prodocs.easyeda.com/en/pcb/export-pcb-fabrication-file-gerber/index.html">EasyEDA Pro Gerber export instructions</a></p>

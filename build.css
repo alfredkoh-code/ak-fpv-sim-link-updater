@@ -46,13 +46,11 @@ figure { margin: 1rem 0 0; }
 .drawing.tall img { max-height: 31rem; object-fit: contain; }
 figcaption { margin-top: .45rem; color: var(--muted); font-size: .9rem; }
 .labels { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
-.labels li, .flow li {
+.labels li {
   margin: 0; padding: .62rem .8rem; border: 1px solid var(--line);
   border-radius: .55rem; background: var(--bg); color: var(--muted);
 }
-.labels strong, .flow strong { display: block; color: var(--ink); }
-.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .55rem; list-style: none; padding: 0; margin: .85rem 0 0; }
-.flow li::before { content: attr(data-step); color: var(--accent); font-size: .8rem; font-weight: 750; }
+.labels strong { display: block; color: var(--ink); }
 .pins { margin-top: .8rem; font-size: .9rem; }
 .pins th:first-child { width: 52%; }
 @media (max-width: 48rem) {
@@ -82,3 +80,51 @@ nav a[aria-current="page"] { color: var(--ink); text-decoration-thickness: .15em
 @media (max-width: 43rem) {
   .model-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.visual-aid { padding: clamp(.75rem, 2vw, 1.1rem); border: 1px solid var(--line); border-radius: .7rem; background: var(--bg); }
+.visual-aid figcaption { margin-top: .7rem; }
+.wire-map { display: grid; gap: .45rem; }
+.endpoints, .wire { display: grid; grid-template-columns: minmax(0, 1fr) minmax(1.2rem, .55fr) minmax(0, 1fr); gap: .45rem; align-items: center; }
+.endpoints > :last-child, .wire > :last-child { grid-column: 3; }
+.endpoints { color: var(--muted); font-size: .82rem; }
+.wire > :first-child, .wire > :last-child {
+  background: var(--panel); border: 1px solid var(--line); border-radius: .4rem;
+  min-block-size: 2.4rem; display: grid; align-content: center; padding: .3rem .55rem;
+  overflow-wrap: anywhere; font-weight: 650;
+}
+.wire-line { display: block; border-top: 2px solid var(--accent); position: relative; }
+.wire-line::after {
+  content: ""; position: absolute; right: 0; top: -.34rem;
+  width: .55rem; height: .55rem; border: solid var(--accent); border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.wire-line.reverse::after { left: 0; right: auto; transform: rotate(-135deg); }
+.signal-list, .process, .project-branches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .55rem; }
+.signal-list, .process, .checkpoints { margin: 0; padding: 0; list-style: none; }
+.signal-list { margin-top: .75rem; }
+.signal-list > div, .process > li, .order-types > div {
+  margin: 0; padding: .65rem .75rem; border: 1px solid var(--line);
+  border-radius: .5rem; background: var(--panel); color: var(--muted);
+}
+.signal-list dt { color: var(--accent); font-weight: 700; }
+.signal-list dd { margin: 0; }
+.process > li > strong, .checkpoints strong, .project-branches strong { display: block; color: var(--ink); }
+.process-mark, .menu-path, .package ul { display: flex; flex-wrap: wrap; align-items: center; gap: .36rem; }
+.process-mark { min-height: 2.25rem; margin-bottom: .4rem; }
+.menu-path { margin-bottom: .75rem; }
+.visual-aid kbd, .visual-aid samp, .port, .file-chip, .package li {
+  display: inline-block; font: 650 .8rem/1.4 system-ui, sans-serif; border: 1px solid var(--line);
+  padding: .2rem .42rem; border-radius: .3rem; background: var(--panel); color: var(--ink);
+}
+.visual-aid kbd { border-bottom-width: 3px; }
+.visual-aid .port { border-color: var(--accent); color: var(--accent); white-space: nowrap; }
+.process-mark > span:not(.port), .menu-path > span { color: var(--accent); }
+.checkpoints li { border-left: 2px solid var(--line); padding: .25rem .7rem; color: var(--muted); }
+.checkpoints li + li { margin-top: .55rem; }
+.project-branches > a { display: flex; align-items: center; gap: .65rem; padding: .5rem; border: 1px solid var(--line); border-radius: .5rem; }
+.project-branches img { width: 3rem; height: 4.4rem; object-fit: contain; background: #050505; }
+.package { border: 1px dashed var(--line); padding: .65rem .75rem; border-radius: .5rem; }
+.package ul { padding: 0; list-style: none; margin: .4rem 0 0; }
+.package li { margin: 0; }
+.order-types small { display: block; margin-top: .45rem; }
+.order-types .file-chip { margin: .35rem .22rem 0 0; }

@@ -72,23 +72,42 @@
         <li>
           <h3>Add and verify one receiver at a time</h3>
           <p>Start with ExpressLRS. Before fitting the next receiver, check the selected receiver's supply voltage, switched return, pad order and any bind connection against the schematic.</p>
+          <figure class="drawing">
+            <a href="hardware/previews/pro-layout.png"><img src="hardware/previews/pro-receiver-placement.png" width="635" height="390" alt="Close-up of the PCB2 receiver footprints: ExpressLRS Lite at left, Crossfire Nano in the middle and FrSky at right" loading="lazy"></a>
+            <figcaption>Receiver footprint close-up. In the layout orientation shown, start at the left with ExpressLRS. The three footprints use different pad orders.</figcaption>
+          </figure>
+          <figure class="visual-aid">
+            <div class="wire-map" aria-label="Pro receiver outputs to ESP32-S3 inputs">
+              <div class="endpoints"><strong>Receiver output</strong><strong>ESP32-S3 input</strong></div>
+              <div class="wire"><span>ExpressLRS TX</span><span class="wire-line" role="img" aria-label="sends to"></span><span>GPIO4 · RX</span></div>
+              <div class="wire"><span>Crossfire TX</span><span class="wire-line" role="img" aria-label="sends to"></span><span>GPIO13 · RX</span></div>
+              <div class="wire"><span>FrSky SBUS out</span><span class="wire-line" role="img" aria-label="sends to"></span><span>GPIO21 · SBUS</span></div>
+            </div>
+            <figcaption>Signal inputs only. Refer to the full schematic for the remaining connections and verify the receiver rail before powering the board.</figcaption>
+          </figure>
         </li>
         <li>
           <h3>Flash Pro v2.2.3</h3>
           <p>On hardware with separate ports, follow the sequence below. On custom hardware, confirm which socket exposes native USB and which uses the serial bridge.</p>
-          <ol class="flow" aria-label="Pro flashing sequence">
-            <li data-step="A"><strong>UPDATE USB → PC</strong>Connect the update port with a data cable.</li>
-            <li data-step="B"><strong>Install v2.2.3</strong>Open the <a href="pro.html">Pro updater</a> and install the Pro firmware.</li>
-            <li data-step="C"><strong>GAME USB → PC</strong>Reconnect via the game port for simulator input.</li>
-          </ol>
+          <figure class="visual-aid">
+            <ol class="process" aria-label="Pro USB port sequence">
+              <li><div class="process-mark"><span class="port">UPDATE USB</span><span>→</span><samp>PC</samp></div><strong>Use the update port</strong>Connect it to your computer with a data cable.</li>
+              <li><div class="process-mark"><samp>Pro v2.2.3</samp><span>→</span><kbd>Connect</kbd></div><strong>Flash in the browser</strong>Open the <a href="pro.html">Pro updater</a>, choose the serial port and complete installation.</li>
+              <li><div class="process-mark"><span class="port">GAME USB</span><span>→</span><samp>PC</samp></div><strong>Switch to the game port</strong>Use GAME USB when you open the simulator.</li>
+            </ol>
+            <figcaption>UPDATE USB flashes the firmware. GAME USB sends controller input. The diagram shows the port labels, not their physical positions.</figcaption>
+          </figure>
         </li>
         <li>
           <h3>Calibrate and check your switches</h3>
-          <ol class="flow" aria-label="Pro first flight sequence">
-            <li data-step="A"><strong>Pick one protocol</strong>Select the installed receiver manually and confirm live channel values.</li>
-            <li data-step="B"><strong>Calibrate inputs</strong>Calibrate the sticks and use the switch test to verify arm and reset in the sim.</li>
-            <li data-step="C"><strong>Check auto detection</strong>Repeat with each installed receiver, then test automatic selection.</li>
-          </ol>
+          <figure class="visual-aid">
+            <ol class="process" aria-label="Pro calibration checks">
+              <li><div class="process-mark"><samp>Home</samp><span>→</span><kbd>NEXT</kbd></div><strong>Watch Channel Monitor</strong>With one receiver selected manually, move the sticks and confirm the values change.</li>
+              <li><div class="process-mark"><samp>Switch Mapping</samp><span>→</span><samp>Switch Test</samp></div><strong>Check your mapped outputs</strong>Calibrate the sticks, then flip each mapped switch and check that its logical button changes.</li>
+              <li><div class="process-mark"><samp>Radio switch</samp><span>→</span><samp>Simulator</samp></div><strong>Verify the sim action</strong>Check arm and reset in the sim. Repeat for each receiver, then try automatic selection.</li>
+            </ol>
+            <figcaption>Check the incoming channel, the mapped button, and the action in the simulator in that order.</figcaption>
+          </figure>
         </li>
       </ol>
     </section>

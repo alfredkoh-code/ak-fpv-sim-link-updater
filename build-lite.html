@@ -60,34 +60,48 @@
         <li>
           <h3>Check the firmware pin map</h3>
           <p>These are the v1.5.1 assignments. Confirm them against your module pinout before wiring a variant.</p>
-          <div class="table-scroll pins"><table>
-            <caption>Lite signals at the ESP32-S3</caption>
-            <thead><tr><th scope="col">Connection</th><th scope="col">Firmware pin</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Receiver TX → ESP32 RX</th><td>GPIO4</td></tr>
-              <tr><th scope="row">Receiver RX ← ESP32 TX</th><td>GPIO3</td></tr>
-              <tr><th scope="row">Q1 power control / SW1 bind</th><td>GPIO5 / GPIO6</td></tr>
-              <tr><th scope="row">Status LED</th><td>GPIO48 in the sketch. Confirm on your module.</td></tr>
-            </tbody>
-          </table></div>
+          <figure class="visual-aid">
+            <div class="wire-map" aria-label="Lite receiver signal diagram">
+              <div class="endpoints"><strong>ELRS receiver</strong><strong>ESP32-S3</strong></div>
+              <div class="wire"><span>TX</span><span class="wire-line" role="img" aria-label="sends to"></span><span>GPIO4 · RX</span></div>
+              <div class="wire"><span>RX</span><span class="wire-line reverse" role="img" aria-label="receives from"></span><span>GPIO3 · TX</span></div>
+            </div>
+            <dl class="signal-list">
+              <div><dt>GPIO5</dt><dd>Q1 power control</dd></div>
+              <div><dt>GPIO6</dt><dd>SW1 bind input</dd></div>
+              <div><dt>GPIO48</dt><dd>Status LED in v1.5.1. Confirm on your module.</dd></div>
+            </dl>
+            <figcaption>The arrows show which device sends each serial signal. Use the schematic for power and ground.</figcaption>
+          </figure>
         </li>
         <li>
           <h3>Flash Lite v1.5.1</h3>
           <p>Open the <a href="lite.html">Lite updater</a> in desktop Chrome or Edge and use a USB data cable.</p>
-          <ol class="flow" aria-label="Lite flashing sequence">
-            <li data-step="A"><strong>Enter BOOT mode</strong>Hold BOOT while reconnecting USB.</li>
-            <li data-step="B"><strong>Install v1.5.1</strong>Select the Lite firmware and wait for installation to finish.</li>
-            <li data-step="C"><strong>Reconnect normally</strong>Unplug and reconnect the adapter with BOOT released.</li>
-          </ol>
+          <figure class="visual-aid">
+            <ol class="process" aria-label="Lite flashing sequence">
+              <li><div class="process-mark"><kbd>BOOT held</kbd><span>+</span><span class="port">USB</span></div><strong>Enter BOOT mode</strong>Hold the button as you plug in the data cable.</li>
+              <li><div class="process-mark"><samp>Lite v1.5.1</samp><span>→</span><kbd>Connect</kbd></div><strong>Flash in the browser</strong>Choose the serial port and complete installation.</li>
+              <li><div class="process-mark"><kbd>BOOT released</kbd><span>+</span><span class="port">USB</span></div><strong>Return to gamepad mode</strong>Unplug and reconnect without holding BOOT.</li>
+            </ol>
+            <figcaption>Hold BOOT when entering flash mode. Release it for the normal simulator connection.</figcaption>
+          </figure>
         </li>
         <li>
           <h3>Bind, calibrate and fly</h3>
           <p>Pair your radio using the receiver's ExpressLRS procedure. On the reference switching circuit, holding SW1 for roughly three seconds power-cycles the receiver.</p>
-          <ol class="flow" aria-label="Lite first flight sequence">
-            <li data-step="A"><strong>Radio → receiver</strong>Power on the bound radio and leave its USB port unplugged.</li>
-            <li data-step="B"><strong>Lite → PC</strong>Check all four stick axes and a switch in Windows <code>joy.cpl</code> or the sim's input screen.</li>
-            <li data-step="C"><strong>Calibrate → fly</strong>Calibrate the sticks and fly through a gate.</li>
-          </ol>
+          <div class="board-view">
+            <figure class="drawing">
+              <a href="hardware/previews/lite-windows-controller.png"><img src="hardware/previews/lite-windows-controller.png" width="990" height="910" alt="Windows Game Controllers example with AK SimLink Lite selected and the Properties button visible" loading="lazy"></a>
+              <figcaption>Windows example. Select the AK SimLink controller, then open Properties.</figcaption>
+            </figure>
+            <figure class="visual-aid">
+              <ol class="checkpoints" aria-label="Lite first flight checks">
+                <li><strong>Radio → Lite</strong>The bound radio stays wireless.</li>
+                <li><strong>Lite → PC</strong>In Windows, open <kbd>Win + R</kbd> and type <code>joy.cpl</code>. Check four axes and a switch in Properties or your simulator's input screen.</li>
+                <li><strong>Calibrate → fly</strong>Calibrate your sticks and fly through a gate.</li>
+              </ol>
+            </figure>
+          </div>
         </li>
       </ol>
     </section>
