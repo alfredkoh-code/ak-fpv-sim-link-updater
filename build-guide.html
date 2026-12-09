@@ -21,7 +21,7 @@
   <main>
     <div class="intro">
       <h1>Choose your AK SimLink</h1>
-      <p>Both models connect your FPV radio wirelessly to a simulator. Choose based on your radio protocol and the controls you want on the adapter.</p>
+      <p>Start with the radio you already own. Check its exact transmitter variant and protocol. If it uses 2.4 GHz ExpressLRS and you want the simplest build, start with Lite.</p>
     </div>
 
     <div class="model-grid">
@@ -47,8 +47,8 @@
         <p class="choice"><strong>Choose Pro if you use Crossfire or FrSky SBUS, switch between radios, or want an onboard screen.</strong></p>
         <ul>
           <li>ExpressLRS, Crossfire and FrSky SBUS support</li>
-          <li>Screen, channel calibration and switch mapping</li>
-          <li>PCB2 build with a receiver power check before ordering</li>
+          <li>Screen, channel monitor and switch mapping</li>
+          <li><a href="build-pro.html#receiver-power">PCB2 prototype · power verification required before ordering</a></li>
         </ul>
         <a class="button primary" href="build-pro.html">Open the Pro build guide</a>
       </article>
@@ -56,7 +56,11 @@
 
     <section class="card" id="pcb-order">
       <h2>How to order a PCB</h2>
-      <p>The editable July 6 EasyEDA Pro project contains both boards. The PDFs, DXF and STEP are for viewing and mechanical reference. A fabrication order uses a Gerber ZIP with drill data.</p>
+      <p>The editable July 6 EasyEDA Pro project contains both boards. A fabrication order uses a Gerber ZIP with drill data. The PDFs, DXF and STEP are reference drawings.</p>
+      <ul class="checkpoints">
+        <li><strong>Lite · PCB1</strong> Use the editable file to inspect footprints, run the design-rule check, and export your board for a prototype order.</li>
+        <li><strong>Pro · PCB2</strong> Pause before fabrication until the receiver rail has been checked against a working unit. See <a href="build-pro.html#receiver-power">the PCB2 power checkpoint</a>.</li>
+      </ul>
       <ol class="steps">
         <li>
           <h3>Import the project and choose a board</h3>
@@ -97,7 +101,7 @@
         </li>
         <li>
           <h3>Choose bare board or factory assembly</h3>
-          <p>If ordering assembly, export the matching board's BOM and pick-and-place file in EasyEDA Pro. Verify part matches and placement rotations with the assembler. Use the model pages' reference CSVs as shopping lists.</p>
+          <p>If ordering assembly, export the matching board's BOM and pick-and-place file in EasyEDA Pro. Verify part matches and placement rotations with the assembler. Use the model pages’ reference CSVs as shopping lists. The assembly service needs a production BOM with matchable parts and a placement file for the same revision. Ask the service which modules and connectors you’ll need to install by hand.</p>
           <figure class="visual-aid">
             <div class="project-branches order-types">
               <div><strong>Bare PCB</strong><span class="file-chip">Gerber ZIP</span><small>Fabricated board only</small></div>

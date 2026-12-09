@@ -27,6 +27,36 @@
       <p>Follow the illustrated steps to assemble, flash and test your Lite adapter.</p>
     </div>
 
+    <section class="card" id="start">
+      <h2>Start here</h2>
+      <p>Your radio sends stick and switch inputs to the receiver on Lite. Lite connects to your computer by USB and appears as a game controller.</p>
+      <ol class="process" aria-label="Lite connection path">
+        <li><strong>FPV radio</strong>2.4 GHz ExpressLRS</li>
+        <li><strong>Lite adapter</strong>Wireless receiver and USB controller</li>
+        <li><strong>Computer</strong>USB data cable to your simulator</li>
+      </ol>
+      <h3>Check your radio before shopping</h3>
+      <p>Look up the exact radio or transmitter module variant you own. For this build, confirm it transmits <strong>2.4 GHz ExpressLRS</strong> and use a 2.4 GHz serial ELRS receiver with CRSF output. The radio module and receiver should run the same major ELRS firmware version, such as 3.x on both. <a href="https://www.expresslrs.org/quick-start/binding/">Check ExpressLRS binding compatibility</a>.</p>
+      <h3>Shopping and tools checklist</h3>
+      <ul class="checkpoints">
+        <li><strong>Board and electronics</strong>PCB1, the 18-pin ESP32-S3 Super Mini, the BETAFPV ELRS Lite receiver variant that matches the pad layout, and the small parts in the CSV. Match the ESP32 headers, USB orientation and receiver pad order before ordering.</li>
+        <li><strong>Computer and cable</strong>A desktop computer with Chrome or Edge, a known USB data cable, and an FPV simulator that accepts a USB game controller.</li>
+        <li><strong>Assembly tools</strong>A fine-tip soldering iron, electronics solder and flux, tweezers, a multimeter, and magnification for the small pads. Check your modules for any headers or wires you need to fit them. An enclosure can wait until the board passes its tests.</li>
+      </ul>
+      <p>The PCB1 parts list uses an <strong>18-pin Super Mini</strong>. The DevKitC shown in the repo’s price examples is for a different prototype setup.</p>
+      <ul class="actions">
+        <li><a class="button primary" href="hardware/Lite-Reference-BOM.csv" download>Download the PCB1 shopping list</a></li>
+        <li><a class="button" href="build-guide.html#pcb-order">Get the PCB1 project and ordering steps</a></li>
+      </ul>
+      <ul class="actions" aria-label="Jump to a build stage">
+        <li><a class="button" href="#parts">Parts pictures</a></li>
+        <li><a class="button" href="#assembly">Assembly checks</a></li>
+        <li><a class="button" href="#first-flash">First flash</a></li>
+        <li><a class="button" href="#lite-controls">Bind and test</a></li>
+        <li><a class="button" href="#troubleshooting">Troubleshooting</a></li>
+      </ul>
+    </section>
+
     <section class="card" id="lite">
       <h2>Lite · PCB1</h2>
       <p>The archived project uses an 18-pin ESP32-S3 Super Mini footprint, a serial BETAFPV ExpressLRS Lite receiver, a bind button and a receiver power-switch circuit. Match the exact module pinout and receiver pad order to the layout before buying parts.</p>
@@ -161,9 +191,14 @@
             </ul>
           </section>
         </li>
-        <li>
+        <li id="assembly">
           <h3>Check PCB1 and assemble</h3>
-          <p>In EasyEDA Pro, open <strong>AK SimLink Lite → PCB1</strong> and check the outline, routing and footprints. With USB disconnected, fit R1, R2, C1, C2, Q1 and SW1 first. Then fit U2 and U3. Check for a short between 5 V and ground before connecting USB.</p>
+          <p>In EasyEDA Pro, open <strong>AK SimLink Lite → PCB1</strong> and check the outline, routing and footprints. With USB disconnected, fit R1, R2, C1, C2, Q1 and SW1 first. Then fit U2 and U3. Use the drawing to check connector orientation before soldering the modules.</p>
+          <ol class="checkpoints">
+            <li><strong>Dry-fit the modules.</strong> Match the two rows of ESP32 pins and check that every receiver pad lines up by label. Compare TX, RX, 5 V and GND one by one.</li>
+            <li><strong>Inspect the solder joints before power.</strong> With USB disconnected, use magnification to check for solder bridging neighboring pads. Use the PCB drawing to locate a confirmed 5 V point and a board ground point. Check for a persistent short between them before plugging in. If you find one, stop and inspect the board.</li>
+            <li><strong>Test with the board accessible.</strong> After flashing, reconnect normally and check that the computer detects a game controller before closing the enclosure.</li>
+          </ol>
           <figure class="drawing">
             <a href="hardware/Lite-Schematic.pdf"><img src="hardware/previews/lite-schematic.png" width="730" height="445" alt="Lite schematic showing ESP32 and receiver, with Q1 switching the receiver return and SW1 connecting the bind input to ground" loading="lazy"></a>
             <figcaption>Q1 switches the receiver return for power-cycle binding. Select the drawing for the full schematic.</figcaption>
@@ -186,13 +221,13 @@
             <figcaption>The arrows show which device sends each serial signal. Use the schematic for power and ground.</figcaption>
           </figure>
         </li>
-        <li>
-          <h3>Flash Lite v1.5.1</h3>
-          <p>Open the <a href="lite.html">Lite updater</a> in desktop Chrome or Edge and use a USB data cable.</p>
+        <li id="first-flash">
+          <h3>First flash · Lite v1.5.1</h3>
+          <p>Open the <a href="lite.html#firmwareList">Lite updater</a> in desktop Chrome or Edge. Start here for a blank ESP32. Use the version check on the updater only if the adapter already appears as a controller.</p>
           <figure class="visual-aid">
             <ol class="process" aria-label="Lite flashing sequence">
-              <li><div class="process-mark"><kbd>BOOT held</kbd><span>+</span><span class="port">USB</span></div><strong>Enter BOOT mode</strong>Hold BOOT on the ESP32 board as you plug in the data cable.</li>
-              <li><div class="process-mark"><samp>Lite v1.5.1</samp><span>→</span><kbd>Connect</kbd></div><strong>Flash in the browser</strong>Choose the serial port and complete installation.</li>
+              <li><div class="process-mark"><kbd>BOOT held</kbd><span>+</span><span class="port">USB</span></div><strong>Enter BOOT mode</strong>Unplug USB. Hold BOOT on the ESP32 board while reconnecting the data cable, then release BOOT.</li>
+              <li><div class="process-mark"><samp>Lite v1.5.1</samp><span>→</span><kbd>Connect</kbd></div><strong>Flash in the browser</strong>On the v1.5.1 release card, click <strong>Connect</strong>. Pick the port for the ESP32, then choose <strong>Install</strong> in the next dialog and wait for completion.</li>
               <li><div class="process-mark"><kbd>BOOT released</kbd><span>+</span><span class="port">USB</span></div><strong>Return to gamepad mode</strong>Unplug and reconnect without holding BOOT.</li>
             </ol>
             <figcaption>Hold BOOT when entering flash mode. Release it for the normal simulator connection.</figcaption>
@@ -214,7 +249,7 @@
               </figure>
               <figure>
                 <img src="hardware/previews/lite-trigger.svg" width="240" height="142" alt="The LED flashes purple three times and the firmware cycles receiver power four times" loading="lazy">
-                <figcaption><strong>3. Release and bind on the radio</strong> At three seconds, Lite flashes purple three times and cycles receiver power four times. Release SW1 and run Bind on the radio. Check that the radio connects and the simulator sees stick movement.</figcaption>
+                <figcaption><strong>3. Release and bind on the radio</strong> At three seconds, Lite flashes purple three times and cycles receiver power four times. Release SW1 and choose <strong>Bind</strong> in the ExpressLRS Lua menu when using traditional binding. If you already configured the same binding phrase on both devices, use the phrase method for your ELRS version. Confirm the radio reports a live receiver link.</figcaption>
               </figure>
             </div>
             <p>Illustrations show the controls schematically. Use <strong>SW1</strong> to bind and the ESP32 board’s <strong>BOOT</strong> button for flashing.</p>
@@ -228,18 +263,40 @@
               <ol class="checkpoints" aria-label="Lite first flight checks">
                 <li><strong>Radio → Lite</strong>The bound radio stays wireless.</li>
                 <li><strong>Lite → PC</strong>In Windows, open <kbd>Win + R</kbd> and type <code>joy.cpl</code>. Check four axes and a switch in Properties or your simulator's input screen.</li>
-                <li><strong>Calibrate → fly</strong>Calibrate your sticks and fly through a gate.</li>
+                <li><strong>Calibrate → fly</strong>In your simulator, select the AK SimLink controller and run input calibration. Check roll, pitch, throttle and yaw one at a time. Assign a switch to an action such as reset and try a short flight.</li>
               </ol>
             </figure>
           </div>
+          <figure class="visual-aid">
+            <strong>Your first simulator test</strong>
+            <ol class="checkpoints">
+              <li><strong>Check USB input first.</strong> In Windows Game Controllers, select the adapter, choose Properties, and move one stick axis at a time. Then flip a radio switch and look for a button indicator. On other systems use the simulator’s controller input screen.</li>
+              <li><strong>Calibrate inside the simulator.</strong> For example, open Liftoff’s controller calibration menu, run calibration, and choose your radio’s stick mode when prompted. Check the on-screen axes before flying. <a href="https://www.liftoff-game.com/support">Liftoff controller support</a>.</li>
+              <li><strong>Test one action in free flight.</strong> Use the simulator’s button setup menu to assign Reset. Start a free-flight session and check that stick directions and the Reset switch work.</li>
+            </ol>
+          </figure>
         </li>
       </ol>
+    </section>
+
+    <section class="card" id="troubleshooting">
+      <h2>Troubleshooting Lite</h2>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">What you see</th><th scope="col">What to check first</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">No port in Chrome or Edge</th><td>Use a known data cable directly to the computer. Unplug Lite, hold the ESP32 BOOT button, reconnect, release BOOT, and try Connect again. Close any serial monitor using the port.</td></tr>
+          <tr><th scope="row">Flashing finishes but no game controller appears</th><td>Unplug and reconnect normally with BOOT released. Check Windows Game Controllers with <code>joy.cpl</code>. If you substituted an ESP32 board, check that its USB port supports native USB gamepad output.</td></tr>
+          <tr><th scope="row">Computer sees Lite but the radio stays disconnected</th><td>Confirm the radio uses 2.4 GHz ELRS and the firmware major versions match. Recheck the binding method, receiver pad order and TX/RX wiring against the reference drawing.</td></tr>
+          <tr><th scope="row">Windows inputs move but the simulator doesn’t respond</th><td>Select the AK SimLink controller in the simulator, rerun calibration and assign an action to the switch you want to test.</td></tr>
+        </tbody>
+      </table></div>
     </section>
 
     <section class="card" id="firmware">
       <h2>Lite firmware and source</h2>
       <ul class="actions">
         <li><a class="button primary" href="lite.html">Open the Lite updater · v1.5.1</a></li>
+        <li><a class="button" href="Firmware/Lite/akfpv-sim-link-v1.5.1.bin" download>Download firmware binary · advanced</a></li>
         <li><a class="button" href="https://github.com/alfredkoh-code/ak-fpv-sim-link-updater/tree/main/src/SimLinkLite">View Arduino source</a></li>
         <li><a class="button" href="build-guide.html#pcb-order">PCB project and ordering steps</a></li>
       </ul>

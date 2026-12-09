@@ -781,6 +781,7 @@
         </div>
 
         <h3>Step 1 — Check Your Current Firmware Version</h3>
+        <p><strong>Blank board?</strong> Skip to Step 2 and install v1.5.1. A blank ESP32 has no SimLink game controller name yet.</p>
         <ol>
           <li>Plug your <b>AK SimLink Lite</b> into your PC normally.</li>
           <li>
@@ -791,7 +792,7 @@
           <li>
             The firmware version is shown in the controller name.<br /><br />
             Example:<br /><br />
-            <b>AK SimLink Lite v1.5.1</b>
+            <b>AK FPV SIMLINK v1.5.1</b>
           </li>
           <li>
             Compare your current version with the firmware versions listed
@@ -810,8 +811,8 @@
         <h3>Step 3 — Install Firmware</h3>
         <ol>
           <li>Select the firmware version below.</li>
-          <li>Click the <b>INSTALL</b> button.</li>
-          <li>Select the COM port.</li>
+          <li>Click <b>Connect</b> on the firmware release card.</li>
+          <li>Select the ESP32 serial port and choose <b>Install</b> in the next dialog.</li>
           <li>Wait until the installation finishes.</li>
           <li>Do not disconnect the USB cable during the update.</li>
         </ol>
@@ -923,7 +924,7 @@
   </esp-web-install-button>
 
   <p class="fw-install-note">
-    Click Install → Select COM Port → Flash Firmware
+    Connect → choose the serial port → Install
   </p>
 `;
 

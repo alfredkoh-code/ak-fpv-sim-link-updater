@@ -51,6 +51,6 @@ Retail snapshots checked 9 December 2026. Confirm the exact board and receiver b
 | Momentary tactile buttons | [GI Electronic assortment, RM7.00](https://www.gie.com.my/shop.php?action=switches%2Ftact%2Ftact) |
 | NeoPixel-compatible LED stick | [Cytron, RM9.35](https://my.cytron.io/search?tag=WS2812B). Use as a price reference for an external addressable LED. |
 
-The first four lines add to **RM132.60**. With the example button assortment and LED stick the listed items add to **RM148.95**. This is a shopping reference. The final price depends on your board revision, receiver power circuit, and enclosure.
+These example prices are for a DevKitC prototype. For PCB1, use the <a href="hardware/Lite-Reference-BOM.csv">18-pin Super Mini parts list</a>. The first four prototype lines add to **RM132.60**. With the example button assortment and LED stick the listed items add to **RM148.95**. This is a shopping reference. The final price depends on your board revision, receiver power circuit, and enclosure.
 
 [Report an issue](https://github.com/alfredkoh-code/ak-fpv-sim-link-updater/issues) with your board revision, receiver, radio, operating system, and simulator.

@@ -539,7 +539,7 @@
           <div class="chip">ELRS</div>
           <div class="chip">Crossfire</div>
           <div class="chip">FrSky</div>
-          <div class="chip">OLED Interface</div>
+          <div class="chip">ST7789 TFT Display</div>
         </div>
       </div>
     </main>
@@ -656,6 +656,7 @@
         <!-- //des STEP 1 CONNECT UPDATE USB -->
 
         <h3>Step 1 — Connect the UPDATE USB Port</h3>
+        <p><strong>Blank board?</strong> Connect UPDATE USB and continue to Step 2. Read Device Version needs an installed firmware that supports version reading.</p>
 
         <ol>
           <li>
@@ -682,9 +683,9 @@
         <ol>
           <li>Select the firmware version you wish to install.</li>
 
-          <li>Click <b>INSTALL</b>.</li>
+          <li>Click <b>Connect</b> on the firmware release card.</li>
 
-          <li>Select the same COM port.</li>
+          <li>Select the serial port for UPDATE USB and choose <b>Install</b> in the next dialog.</li>
 
           <li>Wait until the installation is complete.</li>
 
@@ -778,7 +779,7 @@
 
   <div class="fw-checklist">
     <div>✓ ELRS / Crossfire / FrSky support</div>
-    <div>✓ OLED interface firmware</div>
+    <div>✓ ST7789 TFT support</div>
     <div>✓ Browser-based update</div>
   </div>
 
@@ -787,7 +788,7 @@
   </esp-web-install-button>
 
   <p class="fw-install-note">
-    Click Install → choose COM port → flash ESP32.
+    Connect → choose the UPDATE USB serial port → Install.
   </p>
 `;
 

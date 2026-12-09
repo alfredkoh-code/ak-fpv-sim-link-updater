@@ -28,6 +28,25 @@
       <p>Follow the illustrated steps to assemble, flash and test your Pro adapter.</p>
     </div>
 
+    <section class="card" id="start">
+      <h2>Start here</h2>
+      <p>On Pro, the radio links to an installed receiver and the <strong>GAME USB</strong> port sends gamepad input to the computer. The onboard display shows the active receiver and incoming channels.</p>
+      <p class="check"><strong>Pause before ordering PCB2.</strong> The July 6 project is a prototype archive. Use it to identify parts and plan the build. A verified revision must establish the receiver power connection before fabrication.</p>
+      <ul class="checkpoints">
+        <li><strong>Choose the first receiver.</strong> Start with the protocol you already use. Confirm the specific transmitter variant, the receiver output and the pad layout. For ELRS, also confirm the frequency band and major firmware version match.</li>
+        <li><strong>Check hardware fit.</strong> Match the 44-pin ESP32-S3 board, 240 × 240 ST7789 SPI display and its connector order, switches and receiver to PCB2. The CSV is the archived parts reference. Match the exact display and FrSky module before purchasing.</li>
+        <li><strong>Gather the tools.</strong> You’ll need a computer with desktop Chrome or Edge, a known USB data cable, a soldering iron, flux, tweezers, magnification and a multimeter.</li>
+      </ul>
+      <ul class="actions" aria-label="Jump to a build stage">
+        <li><a class="button" href="#parts">Parts pictures</a></li>
+        <li><a class="button" href="#receiver-power">PCB2 power checkpoint</a></li>
+        <li><a class="button" href="#first-flash">First flash</a></li>
+        <li><a class="button" href="#radio-test">Bind and test</a></li>
+        <li><a class="button" href="#pro-demo">Try the screen</a></li>
+        <li><a class="button" href="#troubleshooting">Troubleshooting</a></li>
+      </ul>
+    </section>
+
     <section class="card" id="pro">
       <h2>Pro · PCB2</h2>
       <p>The reference layout uses a 44-pin ESP32-S3 N16R8 development board, a 1.54-inch 240 × 240 ST7789 SPI TFT, and separate ExpressLRS, Crossfire Nano and FrSky SBUS receiver positions.</p>
@@ -37,7 +56,7 @@
         <li><a class="button" href="hardware/Pro-Reference-BOM.csv" download>Download parts list</a></li>
         <li><a class="button" href="hardware/Pro-PCB2-Mechanical-2026-07-23.step" download>Download STEP model</a></li>
       </ul>
-      <p class="check"><strong>Prototype power check before ordering or assembly.</strong> The archived PCB2 netlist leaves the ESP32 module's U1 pad 21 (5 V) off the shared receiver +5 V net. Confirm how your working unit feeds that rail, then record the verified connection in your board revision and run the design-rule check. The STEP model is a separate July 23 mechanical snapshot.</p>
+      <p class="check" id="receiver-power"><strong>Prototype power check before ordering or assembly.</strong> The archived PCB2 netlist leaves the ESP32 module's U1 pad 21 (5 V) off the shared receiver +5 V net. Confirm how your working unit feeds that rail, then record the verified connection in your board revision and run the design-rule check. The STEP model is a separate July 23 mechanical snapshot.</p>
       <ol class="steps">
         <li>
           <h3>Match the modules and inspect PCB2</h3>
@@ -202,7 +221,12 @@
         </li>
         <li>
           <h3>Assemble the controls and display</h3>
-          <p>On a verified revision, fit the passive components and MOSFETs first, then the ESP32, switches and display. Check display pin order before powering it.</p>
+          <p>On a verified revision, fit the passive components and MOSFETs first, then the ESP32, switches and display.</p>
+          <ul class="checkpoints">
+            <li><strong>Dry-fit the display and ESP32.</strong> Compare each printed display pin label from GND through BL against the PCB drawing. Confirm the header row and USB orientation before soldering.</li>
+            <li><strong>Inspect before connecting power.</strong> Check for bridged pads around the switch circuit, MOSFETs, and display header. Refer to the verified revision’s power checks before adding a receiver.</li>
+            <li><strong>Keep access to the board.</strong> Verify the display and three buttons after flashing, then verify one radio at a time before fitting an enclosure.</li>
+          </ul>
           <figure class="drawing">
             <a href="hardware/Pro-Schematic.pdf"><img src="hardware/previews/pro-schematic.png" width="1790" height="975" alt="Pro schematic showing the display on the left, ESP32 and buttons below, and the three receiver circuits and their 5 V connections along the top" loading="lazy"></a>
             <figcaption>Pro schematic. Select the drawing for a zoomable PDF. Verify the receiver +5 V feed highlighted in the power check above.</figcaption>
@@ -236,20 +260,25 @@
             <figcaption>Signal inputs only. Refer to the full schematic for the remaining connections and verify the receiver rail before powering the board.</figcaption>
           </figure>
         </li>
-        <li>
-          <h3>Flash Pro v2.2.3</h3>
-          <p>On hardware with separate ports, follow the sequence below. On custom hardware, confirm which socket exposes native USB and which uses the serial bridge.</p>
+        <li id="first-flash">
+          <h3>First flash · Pro v2.2.3</h3>
+          <p>Once your hardware revision passes its power checks, open the <a href="pro.html#firmwareList">Pro updater</a> in desktop Chrome or Edge. On the supported two-port hardware, UPDATE is the USB-to-serial port and GAME is native USB. Check your board’s port labels or documentation for the physical locations.</p>
           <figure class="visual-aid">
             <ol class="process" aria-label="Pro USB port sequence">
               <li><div class="process-mark"><span class="port">UPDATE USB</span><span>→</span><samp>PC</samp></div><strong>Use the update port</strong>Connect it to your computer with a data cable.</li>
-              <li><div class="process-mark"><samp>Pro v2.2.3</samp><span>→</span><kbd>Connect</kbd></div><strong>Flash in the browser</strong>Open the <a href="pro.html">Pro updater</a>, choose the serial port and complete installation.</li>
+              <li><div class="process-mark"><samp>Pro v2.2.3</samp><span>→</span><kbd>Connect</kbd></div><strong>Flash in the browser</strong>In the v2.2.3 card, click <strong>Connect</strong>, pick the UPDATE port, then choose <strong>Install</strong>. A blank board skips Read Device Version until after installation.</li>
               <li><div class="process-mark"><span class="port">GAME USB</span><span>→</span><samp>PC</samp></div><strong>Switch to the game port</strong>Use GAME USB when you open the simulator.</li>
             </ol>
             <figcaption>UPDATE USB flashes the firmware. GAME USB sends controller input. The diagram shows the port labels, not their physical positions.</figcaption>
           </figure>
         </li>
-        <li>
-          <h3>Calibrate and check your switches</h3>
+        <li id="radio-test">
+          <h3>Bind one radio and check its controls</h3>
+          <ol class="checkpoints">
+            <li><strong>Choose the receiver manually.</strong> From Home press Enter. Open Settings and turn Auto Select off if it is on. Return to Main Menu, open RX Protocol, choose the receiver you fitted and press Enter to save.</li>
+            <li><strong>Start binding.</strong> In Main Menu open the Bind entry for the chosen receiver and confirm Yes. Complete the protocol-specific bind on your radio. Wait for Home and confirm it shows a live link. <a href="pro-controls.html#receiver-controls">See the bind screens for each protocol</a>.</li>
+            <li><strong>Follow the signal to the simulator.</strong> Verify raw radio channels first, then mapped USB buttons in Switch Test, and finally calibrate and assign those controls in your simulator. Test other installed receivers individually before enabling Auto Select.</li>
+          </ol>
           <figure class="visual-aid">
             <ol class="process" aria-label="Pro calibration checks">
               <li><div class="process-mark"><samp>Home</samp><span>→</span><kbd>NEXT twice</kbd></div><strong>Watch Channel Monitor</strong>With one receiver selected manually, move the sticks and confirm the values change.</li>
@@ -271,10 +300,25 @@
       </ol>
     </section>
 
+    <section class="card" id="troubleshooting">
+      <h2>Troubleshooting Pro</h2>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">What you see</th><th scope="col">What to check first</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">No port when flashing</th><td>Use a known data cable on UPDATE USB, close any serial monitor, and try Connect again. Use GAME USB to test gamepad input after flashing.</td></tr>
+          <tr><th scope="row">Blank display after flashing</th><td>Confirm firmware installation completed on UPDATE USB. Disconnect power before inspecting the display connector. Match its pin order against the PCB drawing and the display’s own labels.</td></tr>
+          <tr><th scope="row">Bind or RX Protocol is unavailable</th><td>Open Settings and turn Auto Select off. Save the matching RX Protocol, then open Bind again.</td></tr>
+          <tr><th scope="row">Home never shows a receiver link</th><td>Check the selected protocol, the receiver’s bind status, and the supply on the verified revision. If you are still using the archive, go back to the <a href="#receiver-power">PCB2 power checkpoint</a>.</td></tr>
+          <tr><th scope="row">Channel Monitor moves but a simulator switch doesn’t work</th><td>Open Switch Test and check whether the logical USB button changes. If it does, assign that button to an action in the simulator. Otherwise, check the active profile and channel assignment in Switch Mapping.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
     <section class="card" id="firmware">
       <h2>Pro firmware and source</h2>
       <ul class="actions">
         <li><a class="button primary" href="pro.html">Open the Pro updater · v2.2.3</a></li>
+        <li><a class="button" href="Firmware/Pro/akfpv-sim-link-v2.2.3.bin" download>Download firmware binary · advanced</a></li>
         <li><a class="button" href="https://github.com/alfredkoh-code/ak-fpv-sim-link-updater/tree/main/src/SimLinkPro">View Arduino source</a></li>
         <li><a class="button" href="build-guide.html#pcb-order">PCB project and ordering steps</a></li>
       </ul>
