@@ -9,10 +9,16 @@ Use your FPV radio wirelessly in a simulator. The radio talks to a receiver in t
 
 The firmware downloads and guides are free. You supply the hardware. The Arduino source under `src/` is released under the [MIT license](src/LICENSE). Arduino cores and libraries retain their respective licenses.
 
+## Hardware files and PCB ordering
+
+[Open the complete build guide and downloads](https://alfredkoh-code.github.io/ak-fpv-sim-link-updater/build-guide.html). The [July 6 EasyEDA Pro project](hardware/AK-SimLink-EasyEDA-Pro-2026-07-06.epro2) contains PCB1 for Lite and PCB2 for Pro. The [hardware folder](hardware/) includes both schematic PDFs, both PCB drawings, reference parts lists, the Lite DXF and the Pro STEP model.
+
+The project is editable source for exporting a board-specific Gerber ZIP after DRC and revision checks. For Pro, verify the receiver +5 V feed before fabrication. The archived PCB2 netlist leaves U1 pad 21 off that rail.
+
 ## Lite build and test
 
 1. Identify the exact ESP32-S3 board and receiver. If your transmitter uses 2.4 GHz ExpressLRS, use a compatible 2.4 GHz serial ExpressLRS receiver that outputs CRSF. The ESP32-S3 needs a native USB port for gamepad input.
-2. Use your board revision's pinout and power circuit. The v1.5.1 sketch expects receiver TX to GPIO4 and receiver RX to GPIO3, common ground, a momentary bind input on GPIO6, and a NeoPixel on GPIO48. GPIO5 controls the receiver's power switch. Supply receiver power separately through the board's rated power circuit. A DevKit with its built-in LED on another pin needs a matching firmware configuration or external LED. Verify board-specific pins and power before building.
+2. Use your board revision's pinout and power circuit. The v1.5.1 sketch expects receiver TX to GPIO4 and receiver RX to GPIO3, a momentary bind input on GPIO6, and a NeoPixel on GPIO48. GPIO5 controls the receiver's power switch. PCB1 switches the receiver return through Q1. Follow the schematic and verify the module and pinout before assembly. A DevKit with its built-in LED on another pin needs a matching firmware configuration or external LED. Verify board-specific pins and power before building.
 3. If your unit matches the released Lite hardware, follow the Lite updater's BOOT instructions. For a different ESP32-S3 board, confirm the pinout and compile the matching sketch before flashing.
 4. Bind your radio, then verify sticks and switches in Windows Game Controllers (`joy.cpl`) or your simulator's input screen. Keep the radio disconnected from the computer's USB.
 5. Calibrate the controller in your simulator and fly a short test lap.
@@ -24,7 +30,7 @@ The firmware downloads and guides are free. You supply the hardware. The Arduino
 3. For the supported Pro hardware, connect through **UPDATE USB** and follow the Pro updater. Reconnect through **GAME USB** for simulator input.
 4. Select the receiver protocol, check the channel monitor, and calibrate. Use the switch test to check your arm and reset mapping in the simulator. Repeat for each receiver and radio combination.
 
-These instructions describe the source pin assignments and setup process. A final PCB-specific wiring guide and exact build BOM depend on confirming the hardware revision used in the video.
+These instructions describe the source pin assignments and setup process. The linked reference parts lists match the archived designators. Verify the exact modules and footprints against your hardware revision.
 
 ## Compile from source
 

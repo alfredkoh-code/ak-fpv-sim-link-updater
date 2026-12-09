@@ -1633,7 +1633,7 @@
         <a href="#why-buy">Features</a>
         <a href="#visuals">Gallery</a>
         <a href="#firmware">Firmware</a>
-        <a href="#build">Build Guides</a>
+        <a href="build-guide.html">Build Guides</a>
       </div>
     </nav>
 
@@ -1648,7 +1648,7 @@
         </p>
 
         <div class="buttons">
-          <a class="btn red" href="#build-lite">Start the Lite Build</a>
+          <a class="btn red" href="build-guide.html#lite">Start the Lite Build</a>
           <a class="btn yellow" href="#firmware">Free Firmware</a>
         </div>
 
@@ -1688,7 +1688,7 @@
           </ul>
           <div class="buttons">
             <a class="btn yellow" href="lite.html">Lite Firmware</a>
-            <a class="btn red" href="#build-lite">Lite Build Steps</a>
+            <a class="btn red" href="build-guide.html#lite">Lite Build Steps</a>
           </div>
         </div>
 
@@ -1711,7 +1711,7 @@
           </ul>
           <div class="buttons">
             <a class="btn yellow" href="pro.html">Pro Firmware</a>
-            <a class="btn red" href="#build-pro">Pro Build Steps</a>
+            <a class="btn red" href="build-guide.html#pro">Pro Build Steps</a>
           </div>
         </div>
       </div>
@@ -2657,7 +2657,7 @@
           <div class="support-icon">📘</div>
           <h3>Quick Start Guide</h3>
           <p>Basic setup steps for first-time users.</p>
-          <a class="btn yellow" href="#build">Read the Build Steps</a>
+          <a class="btn yellow" href="build-guide.html">Read the Build Steps</a>
         </div>
 
         <div class="support-card">
@@ -2671,7 +2671,7 @@
           <div class="support-icon">🛠️</div>
           <h3>Troubleshooting</h3>
           <p>Fix common setup, USB, controller, and update issues.</p>
-          <a class="btn yellow" href="#troubleshooting">Troubleshoot</a>
+          <a class="btn yellow" href="build-guide.html#firmware">Get Firmware Help</a>
         </div>
 
         <div class="support-card">
@@ -2750,53 +2750,12 @@
     <section id="build">
       <h2 class="section-title">Build Your AK SimLink</h2>
       <p class="section-subtitle">
-        Start with Lite for ExpressLRS. The guides and firmware are free.
-        You supply the hardware and any parts you need.
+        Follow the Lite or Pro guide, view schematics and PCB drawings, and download the editable EasyEDA Pro project.
       </p>
-
-      <div class="firmware">
-        <article class="firmware-card" id="build-lite">
-          <h3>Lite · ExpressLRS</h3>
-          <ol>
-            <li>Identify the Lite board revision and receiver. Match the receiver band to your ExpressLRS radio.</li>
-            <li>Match the board and receiver to a verified schematic before wiring power, ground, or data. Verify the receiver supply voltage and pin labels for that revision.</li>
-            <li>With compatible Lite hardware, use the Lite updater and follow its BOOT-button guide. Use a USB data cable and the board's native USB connection.</li>
-            <li>Bind your radio and check the stick axes and switches in Windows Game Controllers (<code>joy.cpl</code>) or in your simulator's controller settings.</li>
-            <li>Calibrate the controls in your FPV simulator, then fly a short test lap.</li>
-          </ol>
-          <a class="btn yellow" href="lite.html">Open Lite Updater</a>
-        </article>
-
-        <article class="firmware-card" id="build-pro">
-          <h3>Pro · ELRS, Crossfire, and FrSky</h3>
-          <ol>
-            <li>Identify the Pro board revision, onboard display, and receiver protocol you want to test first.</li>
-            <li>Match the display, USB connections, and receiver to the schematic for your Pro board revision before assembly.</li>
-            <li>For compatible Pro hardware, use the Pro updater through the UPDATE USB port.</li>
-            <li>Use the GAME USB port for simulator input. Select your receiver protocol, then check the channel monitor, calibration, and switch mapping.</li>
-            <li>Test each additional receiver protocol independently and verify the saved mapping in your simulator.</li>
-          </ol>
-          <a class="btn yellow" href="pro.html">Open Pro Updater</a>
-        </article>
-      </div>
-
-      <div class="hardware-note">
-        <p>
-          Download the MIT-licensed Arduino source and see the reference parts list on GitHub.
-          Confirm your board revision before choosing wiring and power connections.
-        </p>
-        <a class="btn red" href="https://github.com/alfredkoh-code/ak-fpv-sim-link-updater">Source Code and Parts List</a>
-      </div>
-
-      <div class="hardware-note" id="troubleshooting">
-        <h3>Controller or updater not detected?</h3>
-        <p>
-          Try a known USB data cable and a direct port. Check that you opened
-          the updater for your model. For Lite, follow its BOOT-button
-          instructions. For Pro, use UPDATE USB to flash and GAME USB to fly.
-          If the controller appears but the sticks do not move, check the radio
-          and receiver pairing before changing the firmware.
-        </p>
+      <div class="buttons" style="justify-content: center">
+        <a class="btn red" href="build-guide.html#lite">Lite Build Guide</a>
+        <a class="btn yellow" href="build-guide.html#pro">Pro Build Guide</a>
+        <a class="btn yellow" href="build-guide.html#pcb-order">PCB Files &amp; Ordering</a>
       </div>
     </section>
 
@@ -2811,7 +2770,7 @@
       </p>
 
       <div class="buttons" style="justify-content: center">
-        <a class="btn red" href="#build">Choose Your SimLink</a>
+        <a class="btn red" href="build-guide.html">Choose Your SimLink</a>
         <a class="btn yellow" href="#firmware">Open Firmware Updater</a>
       </div>
     </section>
@@ -2855,7 +2814,7 @@
           <a href="#firmware">Firmware</a>
           <a href="#support">Support</a>
           <a href="#faq">FAQ</a>
-          <a href="#build">Build Guides</a>
+          <a href="build-guide.html">Build Guides</a>
         </div>
       </div>
 
@@ -2872,7 +2831,7 @@
       <!-- //des QUICK ACTION LINKS
        These links jump directly to the most important website sections. -->
       <div class="quick-action-menu">
-        <a href="#build" onclick="closeQuickAction()">Build Guides</a>
+        <a href="build-guide.html" onclick="closeQuickAction()">Build Guides</a>
         <a href="#firmware" onclick="closeQuickAction()">Firmware</a>
         <a href="#support" onclick="closeQuickAction()">Support</a>
       </div>

@@ -1,0 +1,9 @@
+Reference,Quantity,Part or value,Supplier reference,Notes
+U2,1,ESP32-S3 Super Mini,,Match the 18-pin PCB1 footprint and native USB before purchase
+U3,1,BETAFPV ExpressLRS Lite 2.4 GHz receiver,,Serial CRSF model. Check pad order and transmitter band
+SW1,1,TS-1187A-B-A-B,C318884,Match the PCB1 footprint
+Q1,1,AO3400A,C20917,Low-side receiver switching
+R1,1,100 ohm,C153182,RM12FTN1000 footprint in the project
+R2,1,10 kilohm,C17414,0805W8F1002T5E footprint in the project
+C1,1,10 uF,C19702,CL10A106KP8NNNC
+C2,1,100 nF,C24497,CL31B104KBCNNNC

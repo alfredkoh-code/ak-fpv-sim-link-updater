@@ -1,0 +1,6 @@
+# Preserve the original CAD and drawing exports byte for byte.
+*.pdf binary
+*.dxf binary
+*.step binary
+*.epro2 binary
+*.zip binary
