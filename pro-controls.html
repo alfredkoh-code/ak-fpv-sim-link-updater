@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AK SimLink Pro v2.2.3 screen illustrations, button actions and full menu navigation.">
+  <title>Pro screen and button guide | AK SimLink</title>
+  <link rel="stylesheet" href="build.css?v=parts-1">
+  <link rel="stylesheet" href="controls.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Guide navigation">
+      <a href="index.html">AK SimLink</a>
+      <a href="build-pro.html">Pro build guide</a>
+      <a href="build-lite.html#lite-controls">Lite controls</a>
+      <a href="#navigation">Screen navigation</a>
+      <a href="#monitors">Screen gallery</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Pro screens and buttons</h1>
+      <p>Use the three buttons to navigate AK SimLink Pro v2.2.3. The illustrations show the firmware’s screen labels and button actions with example readings.</p>
+    </div>
+    <section class="card control-overview" aria-labelledby="pro-buttons">
+      <div>
+        <h2 id="pro-buttons">Read the bottom row</h2>
+        <p>The three labels at the bottom of the TFT correspond to the left, center and right buttons. The action can change from one screen to another.</p>
+        <ul class="button-help">
+          <li><strong>Back · left</strong> Tap for the previous row in menus. Hold for half a second to leave Main Menu, Settings, System and other lists that use this shortcut.</li>
+          <li><strong>Enter · center</strong> Open, confirm or save the option shown.</li>
+          <li><strong>Next · right</strong> Advance a row or screen, or use the action shown above the button.</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="hardware/screens/pro-buttons.svg" width="420" height="310" alt="Pro Main Menu footer aligns BACK, ENTER and NEXT with the left, center and right device buttons">
+        <figcaption>Example of the button labels on Main Menu.</figcaption>
+      </figure>
+    </section>
+
+    <section class="card" id="navigation">
+      <h2>Screen navigation tree</h2>
+      <p>Choose a screen name to jump to its picture and controls.</p>
+      <ul class="nav-tree">
+        <li><a href="#boot">Startup</a> → <a href="#home">Home</a>
+          <ul>
+            <li><strong>Next</strong> → <a href="#sticks">Stick Monitor</a> → <a href="#channels">Channel Monitor</a> → <a href="#receiver">Receiver Info</a> → Home
+              <small>Back retraces the monitors. Enter opens Main Menu from Home or any monitor.</small>
+            </li>
+            <li><strong>Enter</strong> → <a href="#main-menu">Main Menu</a>
+              <ul>
+                <li><a href="#bind-confirm">Bind Receiver</a> → Yes → <a href="#bind-elrs">ELRS</a>, <a href="#bind-crossfire">Crossfire</a> or <a href="#bind-frsky">FrSky</a> bind → <a href="#bind-done">Done</a> → Home</li>
+                <li><a href="#protocol">RX Protocol</a> → ELRS, Crossfire or FrSky <small>Binding and manual selection both require Auto Select off.</small></li>
+                <li><a href="#switch-menu">Switch Mapping</a>
+                  <ul>
+                    <li><a href="#wizard">Channel Wizard</a> → <a href="#wizard-found">Confirm channel</a> → repeat, <a href="#wizard-saved">finish and save</a> or <a href="#wizard-exit">exit with completed items saved</a></li>
+                    <li><a href="#mapping">View Mapping</a></li>
+                    <li><a href="#edit">Edit One Switch</a> → <a href="#edit-detect">Detect channel</a> → <a href="#edit-detect-found">Save</a> or <a href="#disabled">Skip</a> → Edit Switch</li>
+                    <li><a href="#switch-test">Switch Test</a></li>
+                    <li><a href="#profile">Select Profile</a> → <a href="#profile-selected">Profile Selected</a></li>
+                  </ul>
+                </li>
+                <li><a href="#settings">Settings</a>
+                  <ul>
+                    <li><a href="#brightness">Brightness</a></li>
+                    <li><a href="#timeout">Timeout</a> → <a href="#display-sleep">Display asleep</a> after inactivity</li>
+                    <li>Auto Select → toggles in Settings → <a href="#auto-search">Auto Search</a> while finding the radio</li>
+                    <li><a href="#auto-return">Auto Return</a> → Home after inactivity</li>
+                    <li><a href="#frsky-link">FrSky Link</a> → Internal or CH16 Signal</li>
+                  </ul>
+                </li>
+                <li><a href="#system">System</a>
+                  <ul>
+                    <li><a href="#rebooting">Reboot</a> → Startup</li>
+                    <li><a href="#factory-reset">Factory Reset</a> → Startup</li>
+                  </ul>
+                </li>
+                <li><a href="#device">Device Info</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+    <section id="monitors">
+      <h2>Startup and live monitors</h2>
+      <div class="screen-grid">
+          <article class="screen-card" id="boot">
+            <h3>Startup</h3>
+            <a class="screen-image" href="hardware/screens/boot.svg" aria-label="Enlarge Startup illustration"><img src="hardware/screens/boot.svg" alt="Startup firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Shows initialization progress, then opens Home.</p>
+          </article>
+          <article class="screen-card" id="home">
+            <h3>Home</h3>
+            <a class="screen-image" href="hardware/screens/home.svg" aria-label="Enlarge Home illustration"><img src="hardware/screens/home.svg" alt="Home firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Check receiver status, USB, protocol and packet count. Here the ELRS link has 98% quality. Crossfire and FrSky use connection status instead of the ELRS percentage.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>—</dd></div><div><dt>Enter</dt><dd>Main Menu</dd></div><div><dt>Next</dt><dd>Stick Monitor</dd></div></dl>
+          </article>
+          <article class="screen-card" id="sticks">
+            <h3>Stick Monitor</h3>
+            <a class="screen-image" href="hardware/screens/sticks.svg" aria-label="Enlarge Stick Monitor illustration"><img src="hardware/screens/sticks.svg" alt="Stick Monitor firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Shows paired axes. Move the throttle and yaw on the left plot, and roll and pitch on the right plot.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Home</dd></div><div><dt>Enter</dt><dd>Main Menu</dd></div><div><dt>Next</dt><dd>Channel Monitor</dd></div></dl>
+          </article>
+          <article class="screen-card" id="channels">
+            <h3>Channel Monitor</h3>
+            <a class="screen-image" href="hardware/screens/channels.svg" aria-label="Enlarge Channel Monitor illustration"><img src="hardware/screens/channels.svg" alt="Channel Monitor firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Shows all 16 receiver channels. Use the raw values to verify movement before checking USB switch mapping.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Stick Monitor</dd></div><div><dt>Enter</dt><dd>Main Menu</dd></div><div><dt>Next</dt><dd>Receiver Info. Its NEXT returns Home.</dd></div></dl>
+          </article>
+          <article class="screen-card" id="receiver">
+            <h3>Receiver Info</h3>
+            <a class="screen-image" href="hardware/screens/receiver.svg" aria-label="Enlarge Receiver Info illustration"><img src="hardware/screens/receiver.svg" alt="Receiver Info firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Check protocol, signal, receiver status, packets, USB HID and firmware. ELRS shows LQ. Other protocols show Link.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Channel Monitor</dd></div><div><dt>Enter</dt><dd>Main Menu</dd></div><div><dt>Next</dt><dd>Home</dd></div></dl>
+          </article>
+      </div>
+    </section>
+    <section id="receiver-controls">
+      <h2>Main menu and binding</h2>
+      <div class="screen-grid">
+          <article class="screen-card" id="main-menu">
+            <h3>Main Menu</h3>
+            <a class="screen-image" href="hardware/screens/main-menu.svg" aria-label="Enlarge Main Menu illustration"><img src="hardware/screens/main-menu.svg" alt="Main Menu firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Scroll one row past System to reach Device Info. In manual mode, the first item displays the selected receiver, such as Bind ELRS.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Previous item. Hold for Home.</dd></div><div><dt>Enter</dt><dd>Open highlighted item</dd></div><div><dt>Next</dt><dd>Next item</dd></div></dl>
+          </article>
+          <article class="screen-card" id="protocol">
+            <h3>RX Protocol</h3>
+            <a class="screen-image" href="hardware/screens/protocol.svg" aria-label="Enlarge RX Protocol illustration"><img src="hardware/screens/protocol.svg" alt="RX Protocol firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Choose ELRS, Crossfire or FrSky manually. Turn Auto Select off in Settings to open this screen.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Previous protocol. Hold to cancel.</dd></div><div><dt>Enter</dt><dd>Save and return to Main Menu</dd></div><div><dt>Next</dt><dd>Next protocol</dd></div></dl>
+          </article>
+          <article class="screen-card" id="bind-confirm">
+            <h3>Bind confirmation</h3>
+            <a class="screen-image" href="hardware/screens/bind-confirm.svg" aria-label="Enlarge Bind confirmation illustration"><img src="hardware/screens/bind-confirm.svg" alt="Bind confirmation firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Check the protocol before starting. Turn Auto Select off, then save the correct RX Protocol first.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Main Menu</dd></div><div><dt>Enter</dt><dd>Start selected receiver’s bind sequence</dd></div><div><dt>Next</dt><dd>—</dd></div></dl>
+          </article>
+          <article class="screen-card" id="bind-elrs">
+            <h3>ELRS Bind</h3>
+            <a class="screen-image" href="hardware/screens/bind-elrs.svg" aria-label="Enlarge ELRS Bind illustration"><img src="hardware/screens/bind-elrs.svg" alt="ELRS Bind firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Power-cycles the receiver three times. MENU leaves the display. Check the radio for a confirmed link.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Main Menu</dd></div><div><dt>Enter</dt><dd>—</dd></div><div><dt>Next</dt><dd>—</dd></div></dl>
+          </article>
+          <article class="screen-card" id="bind-crossfire">
+            <h3>Crossfire Bind</h3>
+            <a class="screen-image" href="hardware/screens/bind-crossfire.svg" aria-label="Enlarge Crossfire Bind illustration"><img src="hardware/screens/bind-crossfire.svg" alt="Crossfire Bind firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Pulses the receiver’s bind-button connection. MENU leaves the display. Check the radio for a confirmed link.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Main Menu</dd></div><div><dt>Enter</dt><dd>—</dd></div><div><dt>Next</dt><dd>—</dd></div></dl>
+          </article>
+          <article class="screen-card" id="bind-frsky-off">
+            <h3>FrSky Bind · Power Off</h3>
+            <a class="screen-image" href="hardware/screens/bind-frsky-off.svg" aria-label="Enlarge FrSky Bind · Power Off illustration"><img src="hardware/screens/bind-frsky-off.svg" alt="FrSky Bind · Power Off firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>The receiver enters this phase automatically before power-on with bind held.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Main Menu</dd></div><div><dt>Enter</dt><dd>—</dd></div><div><dt>Next</dt><dd>—</dd></div></dl>
+          </article>
+          <article class="screen-card" id="bind-frsky-hold">
+            <h3>FrSky Bind · Button Hold</h3>
+            <a class="screen-image" href="hardware/screens/bind-frsky-hold.svg" aria-label="Enlarge FrSky Bind · Button Hold illustration"><img src="hardware/screens/bind-frsky-hold.svg" alt="FrSky Bind · Button Hold firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>The receiver enters this phase automatically before power-on with bind held.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Main Menu</dd></div><div><dt>Enter</dt><dd>—</dd></div><div><dt>Next</dt><dd>—</dd></div></dl>
+          </article>
+          <article class="screen-card" id="bind-frsky">
+            <h3>FrSky Bind</h3>
+            <a class="screen-image" href="hardware/screens/bind-frsky.svg" aria-label="Enlarge FrSky Bind illustration"><img src="hardware/screens/bind-frsky.svg" alt="FrSky Bind firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Powers off, holds the receiver bind connection, then powers on while holding it. MENU leaves the display. Check the radio for a confirmed link.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Main Menu</dd></div><div><dt>Enter</dt><dd>—</dd></div><div><dt>Next</dt><dd>—</dd></div></dl>
+          </article>
+          <article class="screen-card" id="bind-done">
+            <h3>Bind sequence done</h3>
+            <a class="screen-image" href="hardware/screens/bind-done.svg" aria-label="Enlarge Bind sequence done illustration"><img src="hardware/screens/bind-done.svg" alt="Bind sequence done firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Home returns after 1.5 seconds. Complete binding at the radio and verify an online link. MENU leaves the display. Check the radio for a confirmed link.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Main Menu</dd></div><div><dt>Enter</dt><dd>—</dd></div><div><dt>Next</dt><dd>—</dd></div></dl>
+          </article>
+      </div>
+    </section>
+    <section id="display-settings">
+      <h2>Display and receiver settings</h2>
+      <div class="screen-grid">
+          <article class="screen-card" id="settings">
+            <h3>Settings</h3>
+            <a class="screen-image" href="hardware/screens/settings.svg" aria-label="Enlarge Settings illustration"><img src="hardware/screens/settings.svg" alt="Settings firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Open Brightness, Timeout, Auto Return or FrSky Link. ENTER on Auto Select toggles and saves that setting on this screen.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Previous item. Hold for Main Menu.</dd></div><div><dt>Enter</dt><dd>Open option or toggle Auto Select</dd></div><div><dt>Next</dt><dd>Next item</dd></div></dl>
+          </article>
+          <article class="screen-card" id="brightness">
+            <h3>Brightness</h3>
+            <a class="screen-image" href="hardware/screens/brightness.svg" aria-label="Enlarge Brightness illustration"><img src="hardware/screens/brightness.svg" alt="Brightness firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Set the TFT backlight level. Holding either outer button repeats the adjustment.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Lower brightness. Hold to repeat.</dd></div><div><dt>Enter</dt><dd>Save to Settings</dd></div><div><dt>Next</dt><dd>Raise brightness. Hold to repeat.</dd></div></dl>
+          </article>
+          <article class="screen-card" id="timeout">
+            <h3>Screen Timeout</h3>
+            <a class="screen-image" href="hardware/screens/timeout.svg" aria-label="Enlarge Screen Timeout illustration"><img src="hardware/screens/timeout.svg" alt="Screen Timeout firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Choose Never, 15 sec, 30 sec, 1 min, 3 min, 5 min or 10 min before the display sleeps.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Return without saving</dd></div><div><dt>Enter</dt><dd>Save and return</dd></div><div><dt>Next</dt><dd>Next option</dd></div></dl>
+          </article>
+          <article class="screen-card" id="auto-return">
+            <h3>Auto Return</h3>
+            <a class="screen-image" href="hardware/screens/auto-return.svg" aria-label="Enlarge Auto Return illustration"><img src="hardware/screens/auto-return.svg" alt="Auto Return firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Choose OFF, 5, 10, 15 or 30 seconds before idle menu pages return Home. The firmware exempts binding, the wizard, live editing and Switch Test.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Return without saving</dd></div><div><dt>Enter</dt><dd>Save and return</dd></div><div><dt>Next</dt><dd>Next option</dd></div></dl>
+          </article>
+          <article class="screen-card" id="frsky-link">
+            <h3>FrSky Link</h3>
+            <a class="screen-image" href="hardware/screens/frsky-link.svg" aria-label="Enlarge FrSky Link illustration"><img src="hardware/screens/frsky-link.svg" alt="FrSky Link firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Internal uses the SBUS failsafe flag. CH16 Signal uses channel 16 as the link indicator for AC900-style receivers.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Previous mode. Hold to return.</dd></div><div><dt>Enter</dt><dd>Save to Settings</dd></div><div><dt>Next</dt><dd>Next mode</dd></div></dl>
+          </article>
+      </div>
+    </section>
+    <section id="switch-controls">
+      <h2>Switch mapping and test</h2>
+      <div class="screen-grid">
+          <article class="screen-card" id="switch-menu">
+            <h3>Switch Mapping</h3>
+            <a class="screen-image" href="hardware/screens/switch-menu.svg" aria-label="Enlarge Switch Mapping illustration"><img src="hardware/screens/switch-menu.svg" alt="Switch Mapping firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Manage the active profile and receiver’s logical USB switch assignments.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Previous item. Hold for Main Menu.</dd></div><div><dt>Enter</dt><dd>Open highlighted item</dd></div><div><dt>Next</dt><dd>Next item</dd></div></dl>
+          </article>
+          <article class="screen-card" id="wizard">
+            <h3>Channel Wizard · waiting</h3>
+            <a class="screen-image" href="hardware/screens/wizard.svg" aria-label="Enlarge Channel Wizard · waiting illustration"><img src="hardware/screens/wizard.svg" alt="Channel Wizard · waiting firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Move only the intended switch. A radio must be connected with live channel data.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Disable this item and advance</dd></div><div><dt>Enter</dt><dd>Confirm channel and advance</dd></div><div><dt>Next</dt><dd>Exit and save completed items</dd></div></dl>
+          </article>
+          <article class="screen-card" id="wizard-found">
+            <h3>Channel Wizard · channel found</h3>
+            <a class="screen-image" href="hardware/screens/wizard-found.svg" aria-label="Enlarge Channel Wizard · channel found illustration"><img src="hardware/screens/wizard-found.svg" alt="Channel Wizard · channel found firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Confirm the detected channel. A conflicting assignment can swap with the previous channel.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Retry detection</dd></div><div><dt>Enter</dt><dd>Confirm channel and advance</dd></div><div><dt>Next</dt><dd>Exit and save completed items</dd></div></dl>
+          </article>
+          <article class="screen-card" id="mapping">
+            <h3>Mapping</h3>
+            <a class="screen-image" href="hardware/screens/mapping.svg" aria-label="Enlarge Mapping illustration"><img src="hardware/screens/mapping.svg" alt="Mapping firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>View saved switch-to-channel assignments for the active profile. CH numbers identify radio channels. SKIP means the function is disabled.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Previous page or Switch Mapping. Hold to exit.</dd></div><div><dt>Enter</dt><dd>Cycle displayed RX only during Auto Search. Its footer then reads CHANGE RX.</dd></div><div><dt>Next</dt><dd>Next page</dd></div></dl>
+          </article>
+          <article class="screen-card" id="edit">
+            <h3>Edit Switch</h3>
+            <a class="screen-image" href="hardware/screens/edit.svg" aria-label="Enlarge Edit Switch illustration"><img src="hardware/screens/edit.svg" alt="Edit Switch firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Pick one logical USB function to change. Connect a radio with live channel data before opening detection.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Previous function. Hold to exit.</dd></div><div><dt>Enter</dt><dd>Detect channel for selected function</dd></div><div><dt>Next</dt><dd>Next function</dd></div></dl>
+          </article>
+          <article class="screen-card" id="edit-detect">
+            <h3>Edit detection · waiting</h3>
+            <a class="screen-image" href="hardware/screens/edit-detect.svg" aria-label="Enlarge Edit detection · waiting illustration"><img src="hardware/screens/edit-detect.svg" alt="Edit detection · waiting firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Move only the intended switch. A radio must be connected with live channel data.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Cancel detection. Hold to exit.</dd></div><div><dt>Enter</dt><dd>Save detected channel</dd></div><div><dt>Next</dt><dd>Disable this function</dd></div></dl>
+          </article>
+          <article class="screen-card" id="edit-detect-found">
+            <h3>Edit detection · channel found</h3>
+            <a class="screen-image" href="hardware/screens/edit-detect-found.svg" aria-label="Enlarge Edit detection · channel found illustration"><img src="hardware/screens/edit-detect-found.svg" alt="Edit detection · channel found firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Confirm the detected channel. A conflicting assignment can swap with the previous channel.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Retry detection</dd></div><div><dt>Enter</dt><dd>Save detected channel</dd></div><div><dt>Next</dt><dd>Disable this function</dd></div></dl>
+          </article>
+          <article class="screen-card" id="switch-test">
+            <h3>Switch Test</h3>
+            <a class="screen-image" href="hardware/screens/switch-test.svg" aria-label="Enlarge Switch Test illustration"><img src="hardware/screens/switch-test.svg" alt="Switch Test firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Flip each mapped radio switch and check whether the logical USB output changes. Move through all 12 functions.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Previous function. Hold to exit.</dd></div><div><dt>Enter</dt><dd>Switch Mapping</dd></div><div><dt>Next</dt><dd>Next function</dd></div></dl>
+          </article>
+          <article class="screen-card" id="profile">
+            <h3>Profile</h3>
+            <a class="screen-image" href="hardware/screens/profile.svg" aria-label="Enlarge Profile illustration"><img src="hardware/screens/profile.svg" alt="Profile firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Choose Profile 1, Profile 2 or Profile 3. The selected profile applies to the logical switch mapping.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Previous profile. Hold to cancel.</dd></div><div><dt>Enter</dt><dd>Activate and save profile</dd></div><div><dt>Next</dt><dd>Next profile</dd></div></dl>
+          </article>
+      </div>
+    </section>
+    <section id="system-controls">
+      <h2>System and device information</h2>
+      <div class="screen-grid">
+          <article class="screen-card" id="system">
+            <h3>System</h3>
+            <a class="screen-image" href="hardware/screens/system.svg" aria-label="Enlarge System illustration"><img src="hardware/screens/system.svg" alt="System firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Choose Reboot or Factory Reset. Selecting Factory Reset clears saved settings and restarts immediately.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Previous action. Hold for Main Menu.</dd></div><div><dt>Enter</dt><dd>Run highlighted action immediately</dd></div><div><dt>Next</dt><dd>Next action</dd></div></dl>
+          </article>
+          <article class="screen-card" id="device">
+            <h3>Device Info</h3>
+            <a class="screen-image" href="hardware/screens/device.svg" aria-label="Enlarge Device Info illustration"><img src="hardware/screens/device.svg" alt="Device Info firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Check the device name, installed firmware, ESP32 board, 240 × 240 display, HID mode and active receiver.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Main Menu</dd></div><div><dt>Enter</dt><dd>—</dd></div><div><dt>Next</dt><dd>—</dd></div></dl>
+          </article>
+      </div>
+    </section>
+    <section id="screen-states">
+      <h2>Other display states and confirmations</h2>
+      <div class="screen-grid">
+          <article class="screen-card" id="home-offline">
+            <h3>Home · disconnected</h3>
+            <a class="screen-image" href="hardware/screens/home-offline.svg" aria-label="Enlarge Home · disconnected illustration"><img src="hardware/screens/home-offline.svg" alt="Home · disconnected firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>No receiver link. Check the receiver and radio before diagnosing USB input.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>—</dd></div><div><dt>Enter</dt><dd>Main Menu</dd></div><div><dt>Next</dt><dd>Stick Monitor</dd></div></dl>
+          </article>
+          <article class="screen-card" id="home-link">
+            <h3>Home · Crossfire or FrSky</h3>
+            <a class="screen-image" href="hardware/screens/home-link.svg" aria-label="Enlarge Home · Crossfire or FrSky illustration"><img src="hardware/screens/home-link.svg" alt="Home · Crossfire or FrSky firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>These protocols show link status on Home. Use Receiver Info to see the signal type and packet counter.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>—</dd></div><div><dt>Enter</dt><dd>Main Menu</dd></div><div><dt>Next</dt><dd>Stick Monitor</dd></div></dl>
+          </article>
+          <article class="screen-card" id="auto-search">
+            <h3>Home · auto search</h3>
+            <a class="screen-image" href="hardware/screens/auto-search.svg" aria-label="Enlarge Home · auto search illustration"><img src="hardware/screens/auto-search.svg" alt="Home · auto search firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>When Auto Select is enabled and the adapter is searching, Home shows this state. Channel Monitor and Switch Test also show that they are waiting for a radio.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>—</dd></div><div><dt>Enter</dt><dd>Main Menu</dd></div><div><dt>Next</dt><dd>Stick Monitor</dd></div></dl>
+          </article>
+          <article class="screen-card" id="channels-search">
+            <h3>Channel Monitor · auto search</h3>
+            <a class="screen-image" href="hardware/screens/channels-search.svg" aria-label="Enlarge Channel Monitor · auto search illustration"><img src="hardware/screens/channels-search.svg" alt="Channel Monitor · auto search firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>The monitor waits for a radio link before showing channel data.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Stick Monitor</dd></div><div><dt>Enter</dt><dd>Main Menu</dd></div><div><dt>Next</dt><dd>Receiver Info</dd></div></dl>
+          </article>
+          <article class="screen-card" id="switch-search">
+            <h3>Switch Test · auto search</h3>
+            <a class="screen-image" href="hardware/screens/switch-search.svg" aria-label="Enlarge Switch Test · auto search illustration"><img src="hardware/screens/switch-search.svg" alt="Switch Test · auto search firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Switch states appear after the adapter connects to a radio.</p>
+            <dl class="screen-controls"><div><dt>Back</dt><dd>Previous function. Hold to exit.</dd></div><div><dt>Enter</dt><dd>Switch Mapping</dd></div><div><dt>Next</dt><dd>Next function</dd></div></dl>
+          </article>
+          <article class="screen-card" id="display-sleep">
+            <h3>Display asleep</h3>
+            <a class="screen-image" href="hardware/screens/display-sleep.svg" aria-label="Enlarge Display asleep illustration"><img src="hardware/screens/display-sleep.svg" alt="Display asleep firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Screen Timeout turns off the display backlight after inactivity. Press a device button to wake it.</p>
+          </article>
+          <article class="screen-card" id="mapping-updated">
+            <h3>Mapping Updated</h3>
+            <a class="screen-image" href="hardware/screens/mapping-updated.svg" aria-label="Enlarge Mapping Updated illustration"><img src="hardware/screens/mapping-updated.svg" alt="Mapping Updated firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Shows the changed assignment and any automatic channel swap. Without a change it displays No Change.</p>
+          </article>
+          <article class="screen-card" id="mapping-unchanged">
+            <h3>No Change</h3>
+            <a class="screen-image" href="hardware/screens/mapping-unchanged.svg" aria-label="Enlarge No Change illustration"><img src="hardware/screens/mapping-unchanged.svg" alt="No Change firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>The selected function already uses the detected channel. The firmware shows the previous and current assignments.</p>
+          </article>
+          <article class="screen-card" id="disabled">
+            <h3>Disabled</h3>
+            <a class="screen-image" href="hardware/screens/disabled.svg" aria-label="Enlarge Disabled illustration"><img src="hardware/screens/disabled.svg" alt="Disabled firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>The selected logical switch is disabled. The device returns to Edit Switch.</p>
+          </article>
+          <article class="screen-card" id="wizard-saved">
+            <h3>Wizard Saved</h3>
+            <a class="screen-image" href="hardware/screens/wizard-saved.svg" aria-label="Enlarge Wizard Saved illustration"><img src="hardware/screens/wizard-saved.svg" alt="Wizard Saved firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>The completed wizard saves the mapping and returns to Switch Mapping.</p>
+          </article>
+          <article class="screen-card" id="wizard-exit">
+            <h3>Wizard Exit</h3>
+            <a class="screen-image" href="hardware/screens/wizard-exit.svg" aria-label="Enlarge Wizard Exit illustration"><img src="hardware/screens/wizard-exit.svg" alt="Wizard Exit firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>Early exit saves completed assignments and leaves the unfinished item unchanged.</p>
+          </article>
+          <article class="screen-card" id="profile-selected">
+            <h3>Profile Selected</h3>
+            <a class="screen-image" href="hardware/screens/profile-selected.svg" aria-label="Enlarge Profile Selected illustration"><img src="hardware/screens/profile-selected.svg" alt="Profile Selected firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>The active profile was saved. The device returns to Switch Mapping.</p>
+          </article>
+          <article class="screen-card" id="rebooting">
+            <h3>Rebooting</h3>
+            <a class="screen-image" href="hardware/screens/rebooting.svg" aria-label="Enlarge Rebooting illustration"><img src="hardware/screens/rebooting.svg" alt="Rebooting firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>The device restarts and runs the startup screen.</p>
+          </article>
+          <article class="screen-card" id="factory-reset">
+            <h3>Factory Reset</h3>
+            <a class="screen-image" href="hardware/screens/factory-reset.svg" aria-label="Enlarge Factory Reset illustration"><img src="hardware/screens/factory-reset.svg" alt="Factory Reset firmware screen illustration" width="240" height="240" loading="lazy"></a>
+            <p>The device clears settings and restarts.</p>
+          </article>
+      </div>
+    </section>
+  </main>
+  <footer><a href="build-pro.html">Pro build guide</a> · <a href="pro.html">Pro updater</a> · <a href="https://github.com/alfredkoh-code/ak-fpv-sim-link-updater/blob/main/src/SimLinkPro/SimLinkPro.ino">Pro v2.2.3 firmware source</a></footer>
+</body>
+</html>

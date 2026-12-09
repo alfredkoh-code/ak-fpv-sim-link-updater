@@ -6,6 +6,7 @@
   <meta name="description" content="Step-by-step AK SimLink Lite assembly, wiring, flashing and simulator setup, with PCB drawings and firmware links.">
   <title>Lite build guide | AK SimLink</title>
   <link rel="stylesheet" href="build.css?v=parts-1">
+  <link rel="stylesheet" href="controls.css">
 </head>
 <body>
   <header>
@@ -16,6 +17,7 @@
       <a href="build-pro.html">Pro guide</a>
       <a href="build-guide.html#pcb-order">PCB ordering</a>
       <a href="#parts">Parts pictures</a>
+      <a href="#lite-controls">Bind button and LED</a>
       <a href="#firmware">Firmware</a>
     </nav>
   </header>
@@ -189,7 +191,7 @@
           <p>Open the <a href="lite.html">Lite updater</a> in desktop Chrome or Edge and use a USB data cable.</p>
           <figure class="visual-aid">
             <ol class="process" aria-label="Lite flashing sequence">
-              <li><div class="process-mark"><kbd>BOOT held</kbd><span>+</span><span class="port">USB</span></div><strong>Enter BOOT mode</strong>Hold the button as you plug in the data cable.</li>
+              <li><div class="process-mark"><kbd>BOOT held</kbd><span>+</span><span class="port">USB</span></div><strong>Enter BOOT mode</strong>Hold BOOT on the ESP32 board as you plug in the data cable.</li>
               <li><div class="process-mark"><samp>Lite v1.5.1</samp><span>→</span><kbd>Connect</kbd></div><strong>Flash in the browser</strong>Choose the serial port and complete installation.</li>
               <li><div class="process-mark"><kbd>BOOT released</kbd><span>+</span><span class="port">USB</span></div><strong>Return to gamepad mode</strong>Unplug and reconnect without holding BOOT.</li>
             </ol>
@@ -198,7 +200,25 @@
         </li>
         <li>
           <h3>Bind, calibrate and fly</h3>
-          <p>Pair your radio using the receiver's ExpressLRS procedure. On the reference switching circuit, holding SW1 for roughly three seconds power-cycles the receiver.</p>
+          <section id="lite-controls" aria-labelledby="lite-controls-heading">
+            <h4 id="lite-controls-heading">What the Lite button and LED do</h4>
+            <p>Plug Lite into your computer with a USB data cable. Locate <a href="hardware/parts/tactile-switch-footprint.png">SW1 on the PCB drawing</a> before starting.</p>
+            <div class="lite-control-grid">
+              <figure>
+                <img src="hardware/previews/lite-signal.svg" width="240" height="142" alt="Lite adapter diagram with USB attached, the SW1 bind button and the RGB link LED" loading="lazy">
+                <figcaption><strong>1. Check the link LED</strong> Red means no receiver link. With a link, the LED shifts from red through yellow to green as link quality rises.</figcaption>
+              </figure>
+              <figure>
+                <img src="hardware/previews/lite-hold.svg" width="240" height="142" alt="The SW1 bind button is highlighted and the RGB LED glows purple as the button is held" loading="lazy">
+                <figcaption><strong>2. Hold SW1 for three seconds</strong> The purple LED gradually brightens while you hold the button. Releasing early cancels the bind trigger.</figcaption>
+              </figure>
+              <figure>
+                <img src="hardware/previews/lite-trigger.svg" width="240" height="142" alt="The LED flashes purple three times and the firmware cycles receiver power four times" loading="lazy">
+                <figcaption><strong>3. Release and bind on the radio</strong> At three seconds, Lite flashes purple three times and cycles receiver power four times. Release SW1 and run Bind on the radio. Check that the radio connects and the simulator sees stick movement.</figcaption>
+              </figure>
+            </div>
+            <p>Illustrations show the controls schematically. Use <strong>SW1</strong> to bind and the ESP32 board’s <strong>BOOT</strong> button for flashing.</p>
+          </section>
           <div class="board-view">
             <figure class="drawing">
               <a href="hardware/previews/lite-windows-controller.png"><img src="hardware/previews/lite-windows-controller.png" width="990" height="910" alt="Windows Game Controllers example with AK SimLink Lite selected and the Properties button visible" loading="lazy"></a>

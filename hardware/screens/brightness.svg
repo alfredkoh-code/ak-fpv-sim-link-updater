@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <g font-family="monospace" fill="#f5f7fa">
+    <rect x="0" y="0" width="240" height="240" rx="2" fill="#000000" stroke="none"/>
+    <rect x="0" y="0" width="240" height="22" rx="0" fill="#202428" stroke="none"/>
+    <text x="5" y="15" font-size="10" fill="#f5f7fa">AK SimLink</text>
+    <text x="155" y="15" font-size="10" fill="#f5f7fa">FW2.2.3</text>
+    <circle cx="230" cy="11" r="5" fill="#53ed58"/>
+    <text x="14" y="47" font-size="17" fill="#f5f7fa">Brightness</text>
+    <text x="120" y="70" font-size="10" fill="#f5f7fa" text-anchor="middle">Adjust screen backlight</text>
+    <text x="120" y="115" font-size="26" fill="#00f5ff" text-anchor="middle">70%</text>
+    <rect x="35" y="139" width="170" height="11" rx="3" fill="#22282b" stroke="#64737f"/>
+    <rect x="37" y="141" width="116.19999999999999" height="7" rx="2" fill="#ffe000" stroke="none"/>
+    <text x="35" y="169" font-size="10" fill="#f5f7fa">DIM</text>
+    <text x="170" y="169" font-size="10" fill="#f5f7fa">BRIGHT</text>
+    <rect x="0" y="212" width="240" height="1" rx="0" fill="#202428" stroke="none"/>
+    <text x="40" y="230" font-size="9" fill="#f5f7fa" text-anchor="middle">LOW</text>
+    <text x="120" y="230" font-size="9" fill="#f5f7fa" text-anchor="middle">SAVE</text>
+    <text x="200" y="230" font-size="9" fill="#f5f7fa" text-anchor="middle">HIGH</text>
+
+  </g>
+</svg>

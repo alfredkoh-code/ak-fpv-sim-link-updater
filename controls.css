@@ -1,0 +1,67 @@
+.control-overview {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  align-items: center;
+}
+.control-overview figure { margin: 0; }
+.control-overview img {
+  display: block;
+  width: min(100%, 26rem);
+  height: auto;
+  margin-inline: auto;
+}
+.button-help { padding-left: 1.2rem; color: var(--muted); }
+.button-help strong { color: var(--ink); }
+.nav-tree, .nav-tree ul { padding-left: clamp(.6rem, 2vw, 1.25rem); }
+.nav-tree { list-style: none; padding-left: 0; }
+.nav-tree ul { list-style: none; margin: .5rem 0 .5rem .25rem; border-left: 1px solid var(--line); }
+.nav-tree ul > li { position: relative; }
+.nav-tree ul > li::before {
+  content: "";
+  position: absolute;
+  top: .82em;
+  right: 100%;
+  width: clamp(.4rem, 1.6vw, .95rem);
+  border-top: 1px solid var(--line);
+}
+.nav-tree small { display: block; color: var(--muted); }
+.screen-grid, .lite-control-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .85rem;
+}
+.screen-card, .lite-control-grid figure {
+  margin: 0;
+  padding: .9rem;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  background: var(--panel);
+}
+.screen-card:target { border-color: var(--accent); }
+.screen-card h3 { margin: 0 0 .7rem; font-size: 1.05rem; }
+.screen-card p { margin: .75rem 0; font-size: .9rem; color: var(--muted); }
+.screen-image {
+  display: block;
+  max-width: 15rem;
+  margin-inline: auto;
+  padding: .2rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: #000;
+}
+.screen-image img, .lite-control-grid img { display: block; width: 100%; height: auto; }
+.screen-controls {
+  margin: .75rem 0 0;
+  padding-top: .5rem;
+  border-top: 1px solid var(--line);
+  font-size: .83rem;
+}
+.screen-controls > div { display: grid; grid-template-columns: 3.35rem 1fr; gap: .28rem; }
+.screen-controls dt { font-weight: 750; color: var(--accent); }
+.screen-controls dd { margin: 0; color: var(--ink); }
+#lite-controls { margin: 1rem 0; }
+#lite-controls h4 { margin: 0 0 .3rem; }
+#lite-controls .lite-control-grid { margin-block: .8rem; }
+.lite-control-grid strong { display: block; color: var(--ink); }
+#lite-controls .lite-control-grid figure { background: var(--bg); padding: .65rem; }
