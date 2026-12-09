@@ -1618,7 +1618,8 @@
       }
 
     </style>
-  </head>
+  <script type="module" src="pro-demo.js"></script>
+</head>
 
   <body>
     <nav class="nav">
@@ -1649,6 +1650,7 @@
 
         <div class="buttons">
           <a class="btn red" href="build-guide.html">Choose Your Build</a>
+          <a class="btn yellow" href="#pro-demo">Try the Pro Screen</a>
           <a class="btn yellow" href="#firmware">Free Firmware</a>
         </div>
 
@@ -1668,6 +1670,13 @@
         />
       </div>
     </main>
+
+    <section id="pro-demo" aria-labelledby="pro-demo-heading">
+      <h2 class="section-title" id="pro-demo-heading">Try AK SimLink Pro</h2>
+      <p class="section-subtitle">Explore the Pro display and its three buttons right here, without a device connected.</p>
+      <ak-pro-demo></ak-pro-demo>
+      <noscript><p>Enable JavaScript to use the demo, or open the <a href="pro-controls.html#navigation">screen navigation tree</a>.</p></noscript>
+    </section>
 
     <section id="products">
       <h2 class="section-title">Choose Your SimLink</h2>
